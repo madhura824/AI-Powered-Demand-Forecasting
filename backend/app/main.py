@@ -3,6 +3,12 @@ from pydantic import BaseModel
 
 from app.services.llm_service import LLMService
 from app.services.retrieval_service import RetrievalService
+from pydantic import BaseModel
+
+from pydantic import BaseModel
+
+from app.services.research_planner import ResearchPlanner
+from app.services.research_retriever import ResearchRetriever
 
 app = FastAPI(
     title="RetailInsight",
@@ -15,8 +21,12 @@ class PromptRequest(BaseModel):
     prompt: str
 
 class RetrievalRequest(BaseModel):
-    query: str
+    query: list[str]
     n_results: int = 5
+
+class ResearchRequest(BaseModel):
+    question: str
+
 
 
 @app.get("/health")
@@ -40,14 +50,40 @@ def test_llm(request: PromptRequest):
         "response": response
     }
 
-@app.post("/test/retrieval")
-def test_retrieval(request: RetrievalRequest):
 
-    retrieval_service = RetrievalService()
+@app.post("/research/plan")
+def create_research_plan(
+    request: ResearchRequest
+):
 
-    results = retrieval_service.retrieve(
-        query=request.query,
-        n_results=request.n_results
+    planner = ResearchPlanner()
+
+    plan = planner.create_research_plan(
+        request.question
     )
 
-    return results
+    return plan
+
+@app.post("/research")
+def conduct_research(
+    request: ResearchRequest
+):
+
+    planner = ResearchPlanner()
+
+    plan = planner.create_research_plan(
+        request.question
+    )
+
+    retriever = ResearchRetriever()
+
+    evidence = retriever.retrieve_for_research_questions(
+        research_questions=plan["research_questions"],
+        n_results=5
+    )
+
+    return {
+        "research_topic": plan["research_topic"],
+        "research_questions": plan["research_questions"],
+        "evidence": evidence
+    }
