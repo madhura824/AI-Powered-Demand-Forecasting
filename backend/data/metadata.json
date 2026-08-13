@@ -1,0 +1,118 @@
+{
+  "1.pdf": {
+    "document_id": "DOC-001",
+    "title": "Demand Forecasting of Individual Probability Density Functions with Machine Learning",
+    "authors": [
+      "F. Wick", "U. Kerzel", "M. Hahn", "M. Wolf", "T. Singhal", "D. Stemmer", "J. Ernst", "M. Feindt"
+    ],
+    "year": 2021,
+    "source_url": "https://arxiv.org/abs/2009.07052",
+    "source_type": "research_paper"
+  },
+
+  "2.pdf": {
+    "document_id": "DOC-002",
+    "title": "Retail Demand Forecasting: A Comparative Study for Multivariate Time Series",
+    "authors": [
+      "Md Sabbirul Haque", "Md Shahedul Amin", "Jonayet Miah"
+    ],
+    "year": 2023,
+    "source_url": "https://arxiv.org/abs/2308.11939",
+    "source_type": "research_paper"
+  },
+
+  "3.pdf": {
+    "document_id": "DOC-003",
+    "title": "Enhancing Retail Sales Forecasting with Optimized Machine Learning Models",
+    "authors": [
+      "Priyam Ganguly", "Isha Mukherjee"
+    ],
+    "year": 2024,
+    "source_url": "https://arxiv.org/abs/2410.13773",
+    "source_type": "research_paper"
+  },
+
+  "4.pdf": {
+    "document_id": "DOC-004",
+    "title": "Machine Learning and Deep Learning Models for Demand Forecasting in Supply Chain Management: A Critical Review",
+    "authors": [
+       "Kaoutar Douaioui", "Rachid Oucheikh" ,"Othmane Benmoussa", "Charif Mabrouk"
+    ],
+    "year": 2024,
+    "source_url": "https://www.mdpi.com/2571-5577/7/5/93",
+    "source_type": "research_paper"
+  },
+
+  "5.pdf": {
+    "document_id": "DOC-005",
+    "title": "A DATA-DRIVEN PREDICTIVE FRAMEWORK FOR INVENTORY OPTIMIZATION USING CONTEXTAUGMENTED MACHINE LEARNING MODELS",
+    "authors": [
+      "Anees Fatima","Mohammad Abdus Salam"
+    ],
+    "year": 2026,
+    "source_url": "https://arxiv.org/abs/2601.05033",
+    "source_type": "research_paper"
+  },
+  "6.pdf": {
+    "document_id": "DOC-007",
+    "title": "‘Why are the Sales Forecasts so low?’ Socio-Technical Challenges of Using Machine Learning for Forecasting Sales in a Bakery",
+    "authors": [
+      "Marco Fries",
+      "Thomas Ludwig"
+    ],
+    "year": 2022,
+    "source_url": "https://link.springer.com/article/10.1007/s10606-022-09458-z",
+    "source_type": "research_paper"
+  },
+  "7.pdf": {
+    "document_id": "DOC-008",
+    "title": "Retail Demand Forecasting: A Comparative Study for Multivariate Time Series",
+    "authors": [
+      "Md Sabbirul Haque",
+      "Md Shahedul Amin",
+      "Jonayet Miah"
+    ],
+    "year": 2023,
+    "source_url": "https://arxiv.org/abs/2308.11939",
+    "source_type": "research_paper"
+  },
+  "8.pdf": {
+    "document_id": "DOC-009",
+    "title": "Demand Forecasting of Individual Probability Density Functions with Machine Learning",
+    "authors": [
+      "F. Wick",
+      "U. Kerzel",
+      "M. Hahn",
+      "M. Wolf",
+      "T. Singhal",
+      "D. Stemmer",
+      "J. Ernst",
+      "M. Feindt"
+    ],
+    "year": 2020,
+    "source_url": "https://arxiv.org/abs/2009.07052",
+    "source_type": "research_paper"
+  },
+  "9.pdf": {
+    "document_id": "DOC-010",
+    "title": "Enhancing Retail Sales Forecasting with Optimized Machine Learning Models",
+    "authors": [
+      "Priyam Ganguly",
+      "Isha Mukherjee"
+    ],
+    "year": 2024,
+    "source_url": "https://arxiv.org/abs/2410.13773",
+    "source_type": "research_paper"
+  },
+  "10.pdf": {
+    "document_id": "DOC-011",
+    "title": "Disaggregated Retail Forecasting: A Gradient Boosting Approach",
+    "authors": [
+      "Luiz Augusto C. G. Andrade",
+      "Claudio B. Cunha"
+    ],
+    "year": 2023,
+    "source_url": "https://www.sciencedirect.com/science/article/abs/pii/S1568494623003010",
+    "source_type": "research_paper"
+  }
+}
