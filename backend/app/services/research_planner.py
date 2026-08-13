@@ -22,7 +22,7 @@ into a structured research plan.
 User research question:
 {research_question}
 
-Create 4 to 5 focused research questions that together
+Create 3 focused research questions that together
 provide comprehensive coverage of the original question.
 
 The research questions should cover, where relevant:
@@ -40,9 +40,7 @@ Return ONLY valid JSON in the following format:
     "research_questions": [
         "Research question 1",
         "Research question 2",
-        "Research question 3",
-        "Research question 4",
-        "Research question 5"
+        "Research question 3"
     ]
 }}
 

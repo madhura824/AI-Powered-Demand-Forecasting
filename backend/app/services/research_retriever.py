@@ -10,7 +10,7 @@ class ResearchRetriever:
     def retrieve_for_research_questions(
         self,
         research_questions: list[str],
-        n_results: int = 5
+        n_results: int = 3
     ) -> list[dict]:
 
         research_results = []
