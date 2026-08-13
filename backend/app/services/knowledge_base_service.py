@@ -1,5 +1,3 @@
-from pathlib import Path
-
 from app.infrastructure.vector_store.chroma_client import ChromaClient
 from app.utils.document_processor import (
     extract_text_from_pdf,
@@ -10,13 +8,11 @@ from app.utils.document_processor import (
 class KnowledgeBaseService:
 
     def __init__(self):
-
         self.vector_store = ChromaClient()
 
     def ingest_document(
         self,
         file_path: str,
-        document_id: str,
         metadata: dict
     ):
 
@@ -28,6 +24,8 @@ class KnowledgeBaseService:
         ids = []
         metadatas = []
 
+        document_id = metadata["document_id"]
+
         for index, chunk in enumerate(chunks):
 
             chunk_id = f"{document_id}-chunk-{index}"
@@ -38,7 +36,6 @@ class KnowledgeBaseService:
 
             chunk_metadata = {
                 **metadata,
-                "document_id": document_id,
                 "chunk_id": chunk_id
             }
 
