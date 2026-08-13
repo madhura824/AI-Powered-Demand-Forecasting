@@ -1,24 +1,40 @@
 import fitz
 
 
-def extract_text_from_pdf(file_path: str) -> str:
+def extract_pages_from_pdf(file_path: str) -> list[dict]:
     """
-    Extract text from a PDF file.
+    Extract text from a PDF while preserving page numbers.
+
+    Returns:
+        [
+            {
+                "page_number": 1,
+                "text": "..."
+            },
+            {
+                "page_number": 2,
+                "text": "..."
+            }
+        ]
     """
 
     document = fitz.open(file_path)
 
     pages = []
 
-    for page in document:
-        text = page.get_text()
+    for page_number, page in enumerate(document, start=1):
 
-        if text.strip():
-            pages.append(text)
+        text = page.get_text().strip()
+
+        if text:
+            pages.append({
+                "page_number": page_number,
+                "text": text
+            })
 
     document.close()
 
-    return "\n".join(pages)
+    return pages
 
 
 def chunk_text(

@@ -1,6 +1,6 @@
 from app.infrastructure.vector_store.chroma_client import ChromaClient
 from app.utils.document_processor import (
-    extract_text_from_pdf,
+    extract_pages_from_pdf,
     chunk_text
 )
 
@@ -16,9 +16,7 @@ class KnowledgeBaseService:
         metadata: dict
     ):
 
-        text = extract_text_from_pdf(file_path)
-
-        chunks = chunk_text(text)
+        pages = extract_pages_from_pdf(file_path)
 
         documents = []
         ids = []
@@ -26,20 +24,34 @@ class KnowledgeBaseService:
 
         document_id = metadata["document_id"]
 
-        for index, chunk in enumerate(chunks):
+        chunk_index = 0
 
-            chunk_id = f"{document_id}-chunk-{index}"
+        for page in pages:
 
-            documents.append(chunk)
+            page_number = page["page_number"]
+            page_text = page["text"]
 
-            ids.append(chunk_id)
+            chunks = chunk_text(page_text)
 
-            chunk_metadata = {
-                **metadata,
-                "chunk_id": chunk_id
-            }
+            for chunk in chunks:
 
-            metadatas.append(chunk_metadata)
+                chunk_id = (
+                    f"{document_id}-chunk-{chunk_index}"
+                )
+
+                documents.append(chunk)
+
+                ids.append(chunk_id)
+
+                chunk_metadata = {
+                    **metadata,
+                    "chunk_id": chunk_id,
+                    "page_number": page_number
+                }
+
+                metadatas.append(chunk_metadata)
+
+                chunk_index += 1
 
         self.vector_store.add_documents(
             documents=documents,
@@ -49,5 +61,6 @@ class KnowledgeBaseService:
 
         return {
             "document_id": document_id,
-            "chunks_created": len(chunks)
+            "pages_processed": len(pages),
+            "chunks_created": len(documents)
         }
