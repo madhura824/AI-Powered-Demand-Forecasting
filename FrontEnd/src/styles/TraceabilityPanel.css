@@ -1,0 +1,244 @@
+.traceability-panel {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #e7e9ee;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  overflow: hidden;
+}
+
+/* Header */
+
+.traceability-panel__header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  border: none;
+  background: #ffffff;
+  cursor: pointer;
+  text-align: left;
+}
+
+.traceability-panel__header:hover {
+  background: #fafbfc;
+}
+
+.traceability-panel__heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.traceability-panel__icon {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  color: #374151;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.traceability-panel__label {
+  display: block;
+  margin-bottom: 3px;
+  color: #9ca3af;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.traceability-panel__heading h3 {
+  margin: 0;
+  color: #111827;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.traceability-panel__chevron {
+  color: #6b7280;
+  font-size: 16px;
+  transition: transform 0.2s ease;
+}
+
+.traceability-panel__chevron--open {
+  transform: rotate(180deg);
+}
+
+/* Content */
+
+.traceability-panel__content {
+  padding: 4px 22px 24px;
+  border-top: 1px solid #eef0f3;
+}
+
+/* Steps */
+
+.traceability-step {
+  display: flex;
+  gap: 14px;
+  padding-top: 20px;
+}
+
+.traceability-step__marker {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e5e7eb;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #6b7280;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.traceability-step__content {
+  min-width: 0;
+  flex: 1;
+}
+
+.traceability-step__label {
+  display: block;
+  margin-bottom: 6px;
+  color: #9ca3af;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.traceability-step__content p {
+  margin: 0;
+  color: #374151;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.traceability-step__content blockquote {
+  margin: 0;
+  color: #374151;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Connector */
+
+.traceability-line {
+  width: 1px;
+  height: 20px;
+  margin-left: 13px;
+  background: #e5e7eb;
+}
+
+/* Validation */
+
+.traceability-validation {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.traceability-validation__status {
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.traceability-validation__status--supported {
+  color: #166534;
+  background: #f0fdf4;
+}
+
+.traceability-validation__status--unsupported {
+  color: #991b1b;
+  background: #fef2f2;
+}
+
+.traceability-validation__confidence {
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.traceability-validation__reason {
+  margin-top: 8px !important;
+  color: #6b7280 !important;
+  font-size: 12px !important;
+}
+
+/* Source */
+
+.traceability-step__content h4 {
+  margin: 0 0 6px;
+  color: #111827;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+.traceability-source__authors {
+  color: #6b7280 !important;
+  font-size: 12px !important;
+}
+
+.traceability-source__metadata {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.traceability-source__metadata span {
+  padding: 5px 8px;
+  border-radius: 5px;
+  background: #f8f9fb;
+  color: #6b7280;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.traceability-source__link {
+  display: inline-block;
+  margin-top: 14px;
+  color: #374151;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.traceability-source__link:hover {
+  color: #111827;
+  text-decoration: underline;
+}
+
+/* Responsive */
+
+@media (max-width: 640px) {
+  .traceability-panel__header {
+    padding: 16px 18px;
+  }
+
+  .traceability-panel__content {
+    padding: 4px 18px 20px;
+  }
+
+  .traceability-step {
+    gap: 10px;
+  }
+
+  .traceability-source__metadata {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

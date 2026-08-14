@@ -1,0 +1,150 @@
+.source-card {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #e7e9ee;
+  border-radius: 12px;
+  padding: 22px 24px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.source-card:hover {
+  border-color: #d9dce4;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+
+/* Header */
+
+.source-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.source-card__label {
+  display: block;
+  margin-bottom: 7px;
+  color: #6b7280;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.source-card__title {
+  margin: 0;
+  color: #111827;
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+.source-card__year {
+  flex-shrink: 0;
+  padding: 4px 9px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  color: #6b7280;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Authors */
+
+.source-card__authors {
+  margin-top: 8px;
+  color: #6b7280;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Metadata */
+
+.source-card__metadata {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.source-card__meta {
+  padding: 12px;
+  background: #f8f9fb;
+  border-radius: 7px;
+}
+
+.source-card__meta-label {
+  display: block;
+  margin-bottom: 5px;
+  color: #9ca3af;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.source-card__meta-value {
+  display: block;
+  overflow: hidden;
+  color: #374151;
+  font-size: 12px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Footer */
+
+.source-card__footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid #eef0f3;
+}
+
+.source-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #374151;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.source-card__link:hover {
+  color: #111827;
+}
+
+.source-card__link span {
+  font-size: 14px;
+}
+
+/* Responsive */
+
+@media (max-width: 640px) {
+  .source-card {
+    padding: 18px;
+  }
+
+  .source-card__header {
+    gap: 12px;
+  }
+
+  .source-card__title {
+    font-size: 14px;
+  }
+
+  .source-card__metadata {
+    grid-template-columns: 1fr;
+  }
+
+  .source-card__footer {
+    justify-content: flex-start;
+  }
+}

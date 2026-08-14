@@ -1,0 +1,160 @@
+.evidence-card {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #e7e9ee;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.evidence-card:hover {
+  border-color: #d9dce4;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+
+/* Header */
+
+.evidence-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 22px;
+}
+
+.evidence-card__label {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: #6b7280;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.evidence-card__claim {
+  margin: 0;
+  max-width: 760px;
+  color: #111827;
+  font-size: 16px;
+  line-height: 1.55;
+  font-weight: 600;
+}
+
+/* Confidence */
+
+.evidence-card__confidence {
+  min-width: 90px;
+  text-align: right;
+}
+
+.evidence-card__confidence span {
+  display: block;
+  margin-bottom: 4px;
+  color: #9ca3af;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.evidence-card__confidence strong {
+  color: #111827;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Evidence */
+
+.evidence-card__section {
+  padding: 18px;
+  background: #f8f9fb;
+  border-radius: 8px;
+}
+
+.evidence-card__section-title {
+  display: block;
+  margin-bottom: 10px;
+  color: #6b7280;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.evidence-card blockquote {
+  margin: 0;
+  color: #374151;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Footer */
+
+.evidence-card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #eef0f3;
+}
+
+.evidence-card__type {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.evidence-card__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #6b7280;
+}
+
+/* Validation status */
+
+.evidence-card__status {
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.evidence-card__status--supported {
+  color: #166534;
+  background: #f0fdf4;
+}
+
+.evidence-card__status--unsupported {
+  color: #991b1b;
+  background: #fef2f2;
+}
+
+/* Responsive */
+
+@media (max-width: 640px) {
+  .evidence-card {
+    padding: 18px;
+  }
+
+  .evidence-card__header {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .evidence-card__confidence {
+    text-align: left;
+  }
+
+  .evidence-card__footer {
+    align-items: flex-start;
+    gap: 12px;
+    flex-direction: column;
+  }
+}
