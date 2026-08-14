@@ -1,723 +1,3 @@
-# import json
-# import uuid
-
-# from app.services.llm_service import LLMService
-
-
-# class EvidenceComparator:
-
-#     VALID_POSITIONS = {
-#         "supported",
-#         "partially_supported",
-#         "contradicted",
-#         "insufficient_evidence"
-#     }
-
-#     def __init__(self):
-#         self.llm_service = LLMService()
-
-#     # =====================================================
-#     # COMPARE
-#     # =====================================================
-
-#     def compare(
-#         self,
-#         research_question: str,
-#         evidence: list[dict]
-#     ) -> dict:
-
-#         if not evidence:
-#             return self._empty_comparison(
-#                 research_question
-#             )
-
-#         # -------------------------------------------------
-#         # Build set of VALID source IDs
-#         # -------------------------------------------------
-
-#         valid_source_ids = {
-#             item.get("source", {}).get("document_id")
-#             for item in evidence
-#             if item.get("source", {}).get("document_id")
-#         }
-
-#         if not valid_source_ids:
-#             return self._empty_comparison(
-#                 research_question
-#             )
-
-#         prompt = self._build_prompt(
-#             research_question,
-#             evidence,
-#             valid_source_ids
-#         )
-
-#         response = self.llm_service.generate(prompt)
-
-#         comparison = self._parse_response(response)
-
-#         comparison = self._validate_comparison(
-#             comparison,
-#             valid_source_ids
-#         )
-
-#         return {
-#             "comparison_id":
-#                 str(uuid.uuid4()),
-
-#             "research_question":
-#                 research_question,
-
-#             "comparison":
-#                 comparison,
-
-#             "sources":
-#                 self._build_sources(evidence)
-#         }
-
-#     # =====================================================
-#     # EMPTY COMPARISON
-#     # =====================================================
-
-#     def _empty_comparison(
-#         self,
-#         research_question: str
-#     ) -> dict:
-
-#         return {
-#             "comparison_id":
-#                 str(uuid.uuid4()),
-
-#             "research_question":
-#                 research_question,
-
-#             "comparison": {
-#                 "overall_position":
-#                     "insufficient_evidence",
-
-#                 "agreements": [],
-
-#                 "disagreements": [],
-
-#                 "different_perspectives": []
-#             },
-
-#             "sources": []
-#         }
-
-#     # =====================================================
-#     # BUILD PROMPT
-#     # =====================================================
-
-#     def _build_prompt(
-#         self,
-#         research_question: str,
-#         evidence: list[dict],
-#         valid_source_ids: set
-#     ) -> str:
-
-#         evidence_text = []
-
-#         for index, item in enumerate(
-#             evidence,
-#             start=1
-#         ):
-
-#             source = item["source"]
-
-#             evidence_text.append(
-#                 f"""
-# EVIDENCE {index}
-
-# Document ID:
-# {source.get("document_id")}
-
-# Title:
-# {source.get("title")}
-
-# Year:
-# {source.get("year")}
-
-# Page:
-# {source.get("page_number")}
-
-# Claim:
-# {item.get("claim")}
-
-# Evidence:
-# {item.get("evidence")}
-
-# Confidence:
-# {item.get("confidence")}
-
-# ----------------------------------------
-# """
-#             )
-
-#         joined_evidence = "\n".join(
-#             evidence_text
-#         )
-
-#         valid_ids_text = ", ".join(
-#             sorted(valid_source_ids)
-#         )
-
-#         return f"""
-# You are an evidence comparison engine
-# for an enterprise research system.
-
-# Research Question:
-# {research_question}
-
-# Validated Evidence:
-# {joined_evidence}
-
-# VALID SOURCE IDS:
-# {valid_ids_text}
-
-# Your task is to compare ONLY the validated evidence.
-# STRICT RULES:
-
-# 1. Use ONLY information present in the validated evidence.
-
-# 2. Never introduce outside knowledge.
-
-# 3. Never invent facts, statistics, claims, or sources.
-
-# 4. You may ONLY use document IDs from VALID SOURCE IDS.
-
-# 5. Every source_ids entry MUST contain an actual
-#    document ID from VALID SOURCE IDS.
-
-# 6. source_ids must be unique within each comparison item.
-
-# 7. Do NOT treat absence of information as disagreement.
-
-# 8. Do NOT call something a disagreement merely because
-#    another source does not mention it.
-
-# 9. Do NOT treat different confidence scores as disagreement.
-
-# 10. A disagreement requires two sources making
-#     materially conflicting claims about the same issue.
-
-# 11. An agreement requires two or more sources providing
-#     materially consistent evidence for the same conclusion.
-
-# 12. A different perspective means sources address the
-#     same research issue from genuinely different angles.
-#     Mere omission is NOT a different perspective.
-
-# 13. If there is not enough evidence to compare sources,
-#     return insufficient_evidence.
-
-# 14. Do not infer agreement from topic similarity.
-
-# 15. Do not infer contradiction from different wording.
-
-# 16. If only one source provides evidence, do not manufacture
-#     agreements, disagreements, or different perspectives.
-
-# 17. The overall position must be exactly one of:
-
-#     supported
-#     partially_supported
-#     contradicted
-#     insufficient_evidence
-
-# 18. Use:
-
-#     supported
-#     when the available evidence clearly supports
-#     the research question.
-
-#     partially_supported
-#     when the evidence supports only part of the question.
-
-#     contradicted
-#     only when reliable evidence directly conflicts.
-
-#     insufficient_evidence
-#     when the evidence is insufficient to reach a conclusion.
-
-# Return ONLY valid JSON.
-
-# Before determining overall_position:
-
-# 1. Identify the major information requirements
-#    contained in the research question.
-
-# 2. Determine which requirements are directly
-#    supported by the validated evidence.
-
-# 3. Determine which requirements are unsupported.
-
-# 4. Determine whether any requirements are directly
-#    contradicted.
-
-# 5. Use the following rule:
-
-#    - All major requirements sufficiently supported
-#      → supported
-
-#    - Some major requirements supported but others
-#      unsupported
-#      → partially_supported
-
-#    - No meaningful requirement supported
-#      → insufficient_evidence
-
-#    - Central claim directly contradicted
-#      → contradicted
-# ==================================================
-# OVERALL POSITION
-# ==================================================
-
-# Determine how completely the validated evidence
-# answers the research question.
-
-# Use ONLY one of:
-
-# - supported
-# - partially_supported
-# - contradicted
-# - insufficient_evidence
-
-# Definitions:
-
-# SUPPORTED:
-# Use ONLY when the evidence directly addresses
-# the central question AND provides sufficient
-# information to answer the major aspects of the
-# question.
-
-# PARTIALLY_SUPPORTED:
-# Use when the evidence directly supports one or
-# more important aspects of the question, but does
-# not provide enough evidence to answer the complete
-# question.
-
-# CONTRADICTED:
-# Use when one or more validated sources explicitly
-# contradict the central claim or conclusion that
-# would answer the research question.
-
-# INSUFFICIENT_EVIDENCE:
-# Use when there is no validated evidence that
-# meaningfully addresses the research question.
-
-# IMPORTANT:
-
-# Do NOT mark a question as "supported" merely because
-# the evidence is related to the research topic.
-
-# The evidence must answer the research question itself.
-
-# For multi-part questions, evaluate each major part
-# independently.
-
-# For example, if the question asks:
-
-# "What technologies are used, and what are their
-# strengths and limitations?"
-
-# then evidence describing only one technology or
-# only one limitation is NOT sufficient to mark the
-# question as "supported".
-
-# Use "partially_supported" instead.
-
-# ==================================================
-# AGREEMENTS
-# ==================================================
-
-# An agreement exists ONLY when two or more sources
-# explicitly support the same or substantially
-# equivalent factual finding.
-
-# Do NOT create an agreement merely because sources
-# discuss the same topic.
-
-# ==================================================
-# DISAGREEMENTS
-# ==================================================
-
-# A disagreement exists ONLY when two or more sources
-# provide directly conflicting factual claims.
-
-# IMPORTANT:
-
-# - A source not mentioning something is NOT a disagreement.
-# - Different confidence levels are NOT disagreements.
-# - Different retrieval distances are NOT disagreements.
-# - Different levels of detail are NOT disagreements.
-# - Missing evidence is NOT a disagreement.
-
-# ==================================================
-# DIFFERENT PERSPECTIVES
-# ==================================================
-
-# Use this only when sources discuss the same research
-# issue from genuinely different angles or emphasize
-# different aspects without contradicting each other.
-
-# Do NOT manufacture perspectives.
-
-# ==================================================
-# SOURCE IDS
-# ==================================================
-
-# Every source ID must come from the VALID SOURCE IDS list.
-
-# Never invent a document ID.
-
-# Never modify a document ID.
-
-# Each source ID must be unique within one comparison item.
-
-# ==================================================
-# GENERAL RULES
-# ==================================================
-
-# - Use only the supplied evidence.
-# - Do not use outside knowledge.
-# - Do not invent statistics.
-# - Do not infer unsupported facts.
-# - Do not invent sources.
-# - Do not treat missing information as disagreement.
-# - Do not treat confidence differences as disagreement.
-# - If there is insufficient evidence, say so.
-# - Empty arrays are valid.
-# - Be conservative.
-
-# Return ONLY valid JSON.
-
-# Expected format:
-
-# {{
-#     "overall_position": "supported",
-
-#     "agreements": [
-#         {{
-#             "summary": "Two or more sources explicitly support the same finding.",
-#             "source_ids": [
-#                 "DOC-001",
-#                 "DOC-002"
-#             ]
-#         }}
-#     ],
-
-#     "disagreements": [
-#         {{
-#             "summary": "Two sources explicitly make conflicting claims.",
-#             "source_ids": [
-#                 "DOC-001",
-#                 "DOC-002"
-#             ]
-#         }}
-#     ],
-
-#     "different_perspectives": [
-#         {{
-#             "summary": "Sources emphasize different aspects without contradicting each other.",
-#             "source_ids": [
-#                 "DOC-001",
-#                 "DOC-004"
-#             ]
-#         }}
-#     ]
-# }}
-# """
-
-#     # =====================================================
-#     # PARSE
-#     # =====================================================
-
-#     def _parse_response(
-#         self,
-#         response: str
-#     ) -> dict:
-
-#         if not isinstance(response, str):
-#             return self._default_comparison()
-
-#         try:
-
-#             parsed = json.loads(response)
-
-#         except json.JSONDecodeError:
-
-#             print(
-#                 "EvidenceComparator: "
-#                 "Failed to parse LLM response."
-#             )
-
-#             return self._default_comparison()
-
-#         if not isinstance(parsed, dict):
-#             return self._default_comparison()
-
-#         return parsed
-
-#     # =====================================================
-#     # DEFAULT
-#     # =====================================================
-
-#     def _default_comparison(self):
-
-#         return {
-#             "overall_position":
-#                 "insufficient_evidence",
-
-#             "agreements": [],
-
-#             "disagreements": [],
-
-#             "different_perspectives": []
-#         }
-
-#     # =====================================================
-#     # VALIDATE COMPARISON
-#     # =====================================================
-
-#     def _validate_comparison(
-#         self,
-#         comparison: dict,
-#         valid_source_ids: set
-#     ) -> dict:
-
-#         # -------------------------------------------------
-#         # Validate overall position
-#         # -------------------------------------------------
-
-#         overall_position = comparison.get(
-#             "overall_position",
-#             "insufficient_evidence"
-#         )
-
-#         if overall_position not in self.VALID_POSITIONS:
-
-#             overall_position = (
-#                 "insufficient_evidence"
-#             )
-
-#         # -------------------------------------------------
-#         # Validate comparison groups
-#         # -------------------------------------------------
-
-#         agreements = self._validate_group(
-#             comparison.get("agreements", []),
-#             valid_source_ids
-#         )
-
-#         disagreements = self._validate_group(
-#             comparison.get("disagreements", []),
-#             valid_source_ids
-#         )
-
-#         different_perspectives = self._validate_group(
-#             comparison.get("different_perspectives", []),
-#             valid_source_ids
-#         )
-
-#         return {
-
-#             "overall_position":
-#                 overall_position,
-
-#             "agreements":
-#                 agreements,
-
-#             "disagreements":
-#                 disagreements,
-
-#             "different_perspectives":
-#                 different_perspectives
-#         }
-
-#     # =====================================================
-#     # VALIDATE GROUP
-#     # =====================================================
-
-#     def _validate_group(
-#         self,
-#         items,
-#         valid_source_ids: set
-#     ) -> list:
-
-#         if not isinstance(items, list):
-#             return []
-
-#         validated = []
-
-#         for item in items:
-
-#             if not isinstance(item, dict):
-#                 continue
-
-#             summary = item.get(
-#                 "summary",
-#                 ""
-#             )
-
-#             source_ids = item.get(
-#                 "source_ids",
-#                 []
-#             )
-
-#             if not isinstance(summary, str):
-#                 continue
-
-#             summary = summary.strip()
-
-#             if not summary:
-#                 continue
-
-#             if not isinstance(source_ids, list):
-#                 continue
-
-#             # -------------------------------------------------
-#             # Remove invalid IDs
-#             # -------------------------------------------------
-
-#             clean_source_ids = []
-
-#             for source_id in source_ids:
-
-#                 if not isinstance(
-#                     source_id,
-#                     str
-#                 ):
-#                     continue
-
-#                 if source_id not in valid_source_ids:
-#                     continue
-
-#                 if source_id in clean_source_ids:
-#                     continue
-
-#                 clean_source_ids.append(
-#                     source_id
-#                 )
-
-#             # -------------------------------------------------
-#             # Comparison requires >= 2 sources
-#             # -------------------------------------------------
-
-#             if len(clean_source_ids) < 2:
-#                 continue
-
-#             validated.append({
-
-#                 "summary":
-#                     summary,
-
-#                 "source_ids":
-#                     clean_source_ids
-#             })
-
-#         return validated
-
-#       def _empty_comparison(
-#         self,
-#         comparison_id,
-#         research_question
-#     ):
-
-#         return {
-
-#             "comparison_id":
-#                 comparison_id,
-
-#             "research_question":
-#                 research_question,
-
-#             "comparison": {
-
-#                 "overall_position":
-#                     "insufficient_evidence",
-
-#                 "agreements": [],
-
-#                 "disagreements": [],
-
-#                 "different_perspectives": []
-#             },
-
-#             "sources": []
-#         }
-    
-#     # =====================================================
-#     # SOURCES
-#     # =====================================================
-
-#     def _build_sources(
-#         self,
-#         evidence: list[dict]
-#     ) -> list[dict]:
-
-#         sources = []
-
-#         seen = set()
-
-#         for item in evidence:
-
-#             source = item.get(
-#                 "source",
-#                 {}
-#             )
-
-#             document_id = source.get(
-#                 "document_id"
-#             )
-
-#             if not document_id:
-#                 continue
-
-#             # -------------------------------------------------
-#             # Avoid duplicate source records
-#             # -------------------------------------------------
-
-#             source_key = (
-#                 document_id,
-#                 source.get("chunk_id")
-#             )
-
-#             if source_key in seen:
-#                 continue
-
-#             seen.add(source_key)
-
-#             sources.append({
-
-#                 "document_id":
-#                     document_id,
-
-#                 "title":
-#                     source.get(
-#                         "title"
-#                     ),
-
-#                 "page_number":
-#                     source.get(
-#                         "page_number"
-#                     ),
-
-#                 "chunk_id":
-#                     source.get(
-#                         "chunk_id"
-#                     ),
-
-#                 "source_url":
-#                     source.get(
-#                         "source_url"
-#                     )
-#             })
-
-#         return sources
-
-
-
 import json
 import uuid
 
@@ -726,445 +6,283 @@ from app.services.llm_service import LLMService
 
 class EvidenceComparator:
 
-    VALID_POSITIONS = {
-        "supported",
-        "partially_supported",
-        "contradicted",
-        "insufficient_evidence"
-    }
-
     def __init__(self):
         self.llm_service = LLMService()
 
     # =====================================================
-    # COMPARE
+    # PUBLIC METHOD
     # =====================================================
 
     def compare(
-    self,
-    research_question: str,
-    evidence: list[dict]
-) -> dict:
+        self,
+        research_question: str,
+        evidence: list[dict]
+    ) -> dict:
+
+        comparison_id = str(uuid.uuid4())
+
+        # -------------------------------------------------
+        # No evidence
+        # -------------------------------------------------
 
         if not evidence:
-            return self._empty_comparison(
-                research_question
-            )
+
+            return {
+                "comparison_id": comparison_id,
+                "research_question": research_question,
+
+                "comparison": {
+                    "overall_position":
+                        "insufficient_evidence",
+
+                    "coverage": {
+                        "covered_aspects": [],
+                        "missing_aspects": [
+                            "No validated evidence was available."
+                        ]
+                    },
+
+                    "agreements": [],
+                    "disagreements": [],
+                    "different_perspectives": []
+                },
+
+                "sources": []
+            }
 
         # -------------------------------------------------
-        # Build set of VALID source IDs
+        # Build evidence context
         # -------------------------------------------------
 
-        valid_source_ids = set()
+        evidence_context = ""
 
-        for item in evidence:
+        for index, item in enumerate(evidence):
 
             source = item.get(
                 "source",
                 {}
             )
 
-            document_id = source.get(
-                "document_id"
-            )
+            evidence_context += f"""
+EVIDENCE {index}
 
-            if (
-                isinstance(document_id, str)
-                and document_id.strip()
-            ):
-                valid_source_ids.add(
-                    document_id.strip()
-                )
+Research Question:
+{item.get("research_question", "")}
 
-        if not valid_source_ids:
-            return self._empty_comparison(
-                research_question
-            )
+Claim:
+{item.get("claim", "")}
 
-        prompt = self._build_prompt(
-            research_question,
-            evidence,
-            valid_source_ids
-        )
+Evidence:
+{item.get("evidence", "")}
 
-        response = self.llm_service.generate(
-            prompt
-        )
+Evidence Type:
+{item.get("evidence_type", "")}
 
-        comparison = self._parse_response(
-            response
-        )
+Confidence:
+{item.get("confidence", 0)}
 
-        comparison = self._validate_comparison(
-            comparison,
-            valid_source_ids
-        )
+Source:
+Document ID: {source.get("document_id")}
+Title: {source.get("title")}
+Authors: {json.dumps(source.get("authors", []), ensure_ascii=False)}
+Year: {source.get("year")}
+Page: {source.get("page_number")}
+Chunk ID: {source.get("chunk_id")}
 
-        return {
-            "comparison_id":
-                str(uuid.uuid4()),
+--------------------------------------------------
+"""
 
-            "research_question":
-                research_question,
+        # -------------------------------------------------
+        # Prompt
+        # -------------------------------------------------
 
-            "comparison":
-                comparison,
+        prompt = f"""
+You are an enterprise research evidence comparator.
 
-            "sources":
-                self._build_sources(evidence)
-        }
+Your task is to analyze ONLY the validated evidence
+provided below.
 
-    # =====================================================
-    # EMPTY COMPARISON
-    # =====================================================
+Research Question:
+{research_question}
 
-    def _empty_comparison(
-    self,
-    research_question: str
-) -> dict:
+VALIDATED EVIDENCE:
 
-        return {
-            "comparison_id":
-                str(uuid.uuid4()),
+{evidence_context}
 
-            "research_question":
-                research_question,
+====================================================
+IMPORTANT RULES
+====================================================
 
-            "comparison":
-                self._default_comparison(),
+1. Use ONLY the provided validated evidence.
 
-            "sources": []
-        }
+2. Do not introduce outside knowledge.
 
-    def _validate_coverage(
-    self,
-    coverage
-) -> dict:
+3. Do not invent findings.
 
-        if not isinstance(
-            coverage,
-            dict
-        ):
-            return {
-                "covered_aspects": [],
-                "missing_aspects": []
-            }
+4. Do not treat the research question itself as evidence.
 
-        covered = coverage.get(
-            "covered_aspects",
-            []
-        )
+5. A single source can provide sufficient evidence for
+   identifying a supported finding.
 
-        missing = coverage.get(
-            "missing_aspects",
-            []
-        )
+6. Multiple sources are NOT required to produce a
+   comparison.
 
-        if not isinstance(covered, list):
-            covered = []
+7. Do not mark evidence as insufficient merely because
+   there is only one source.
 
-        if not isinstance(missing, list):
-            missing = []
+8. "insufficient_evidence" should ONLY be used when
+   there is genuinely no validated evidence relevant
+   to the research question.
 
-        covered = [
-            item.strip()
-            for item in covered
-            if isinstance(item, str)
-            and item.strip()
+9. If some aspects of the research question are supported
+   and others are not, use:
+
+   "partially_supported"
+
+10. If the available evidence directly addresses the
+    research question sufficiently, use:
+
+   "supported"
+
+11. If evidence contradicts other evidence, describe the
+    disagreement.
+
+12. If evidence comes from only one perspective, this is
+    NOT automatically a disagreement.
+
+13. Do not manufacture agreements or disagreements.
+
+14. Every finding must remain faithful to the evidence.
+
+15. Do not add quantitative values that are not present
+    in the evidence.
+
+====================================================
+COVERAGE
+====================================================
+
+Determine which aspects of the research question are
+actually supported by the evidence.
+
+For example, if the question asks:
+
+"What AI technologies are being used and what are their
+strengths and limitations?"
+
+The evidence may support:
+
+- AI / machine learning are being used
+- AI can provide accurate and agile forecasting
+
+But may NOT support:
+
+- all AI technologies being used
+- detailed limitations
+- retail-specific implementation outcomes
+
+In that case:
+
+overall_position = "partially_supported"
+
+====================================================
+OUTPUT
+====================================================
+
+Return ONLY valid JSON.
+
+Use exactly this structure:
+
+{{
+    "overall_position": "supported | partially_supported | insufficient_evidence",
+
+    "coverage": {{
+        "covered_aspects": [
+            "Aspect directly supported by evidence"
+        ],
+        "missing_aspects": [
+            "Aspect not supported by available evidence"
         ]
+    }},
 
-        missing = [
-            item.strip()
-            for item in missing
-            if isinstance(item, str)
-            and item.strip()    
-        ]
-
-        return {
-            "covered_aspects": covered,
-            "missing_aspects": missing
-        }
-    # =====================================================
-    # BUILD PROMPT
-    # =====================================================
-    def _build_prompt(
-    self,
-    research_question: str,
-    evidence: list[dict],
-    valid_source_ids: set
-) -> str:
-
-            evidence_text = []
-
-            for index, item in enumerate(
-                evidence,
-                start=1
-            ):
-
-                source = item.get("source", {})
-
-                evidence_text.append(
-                    f"""
-        EVIDENCE {index}
-
-        Document ID:
-        {source.get("document_id")}
-
-        Title:
-        {source.get("title")}
-
-        Year:
-        {source.get("year")}
-
-        Page:
-        {source.get("page_number")}
-
-        Claim:
-        {item.get("claim")}
-
-        Evidence:
-        {item.get("evidence")}
-
-        Confidence:
-        {item.get("confidence")}
-
-        ---
-        """
-                )
-
-            joined_evidence = "\n".join(evidence_text)
-
-            valid_ids_text = ", ".join(
-                sorted(valid_source_ids)
-            )
-
-            return f"""
-        You are an enterprise evidence comparison engine.
-
-        Your task is to evaluate ONLY the validated evidence
-        provided below against the research question.
-
-        Research Question:
-        {research_question}
-
-        VALIDATED EVIDENCE:
-        {joined_evidence}
-
-        VALID SOURCE IDS:
-        {valid_ids_text}
-
-        =====================================================
-        OVERALL POSITION
-        =====================================================
-
-        Use exactly ONE of:
-
-        - supported
-        - partially_supported
-        - contradicted
-        - insufficient_evidence
-
-        Definitions:
-
-        supported:
-        The available evidence sufficiently answers the
-        research question or its central proposition.
-
-        partially_supported:
-        The evidence directly supports one or more meaningful
-        aspects of the research question, but important aspects
-        remain unsupported or unanswered.
-
-        contradicted:
-        Reliable evidence directly conflicts with the central
-        proposition being evaluated.
-
-        insufficient_evidence:
-        There is no meaningful validated evidence that allows
-        the research question to be answered.
-
-        IMPORTANT:
-
-        Do NOT classify evidence as "supported" merely because
-        at least one valid evidence item exists.
-
-        Consider the scope of the research question.
-
-        For example, if the question asks about:
-
-        - technologies
-        - advantages
-        - limitations
-
-        but the evidence only discusses technologies,
-        the result should be:
-
-        partially_supported
-
-        not:
-
-        supported.
-
-        =====================================================
-        COVERAGE
-        =====================================================
-
-        Identify:
-
-        1. What meaningful aspects of the research question
-        are actually supported by the evidence.
-
-        2. What important aspects remain unsupported.
-
-        Do not invent missing aspects beyond what is reasonably
-        contained in the wording of the research question.
-
-        =====================================================
-        AGREEMENTS
-        =====================================================
-
-        An agreement exists ONLY when TWO OR MORE distinct
-        source document IDs explicitly support the same or
-        substantially equivalent factual finding.
-
-        Do NOT create an agreement when:
-
-        - only one source supports the finding
-        - sources merely discuss the same topic
-        - one source supports a broader concept
-        - one source simply does not contradict another
-
-        =====================================================
-        DISAGREEMENTS
-        =====================================================
-
-        A disagreement exists ONLY when TWO OR MORE distinct
-        sources explicitly make directly conflicting factual
-        claims about the same issue.
-
-        Do NOT classify the following as disagreements:
-
-        - one source does not mention something
-        - different confidence levels
-        - different retrieval distances
-        - different levels of detail
-        - different terminology describing the same concept
-        - one source contains more information than another
-        - evidence gaps
-        - missing evidence
-
-        Never manufacture a disagreement.
-
-        =====================================================
-        DIFFERENT PERSPECTIVES
-        =====================================================
-
-        A different perspective exists only when TWO OR MORE
-        sources explicitly address the same research issue from
-        meaningfully different angles without contradicting each
-        other.
-
-        Do not manufacture perspectives merely because sources
-        contain different information.
-
-        =====================================================
-        SOURCE RULES
-        =====================================================
-
-        Every source ID MUST come from:
-
-        {valid_ids_text}
-
-        Never:
-
-        - invent a document ID
-        - modify a document ID
-        - use a source ID not provided above
-
-        Each source_ids array MUST contain unique document IDs.
-
-        =====================================================
-        GENERAL RULES
-        =====================================================
-
-        - Use ONLY the supplied validated evidence.
-        - Do not use outside knowledge.
-        - Do not invent facts.
-        - Do not invent statistics.
-        - Do not infer unsupported claims.
-        - Do not treat missing information as disagreement.
-        - Do not treat confidence differences as disagreement.
-        - Be conservative.
-        - Empty arrays are valid.
-
-        Return ONLY valid JSON.
-
-        Expected format:
-
+    "agreements": [
         {{
-            "overall_position": "supported",
+            "finding": "Finding supported by multiple evidence items",
+            "evidence_indices": [0, 1]
+        }}
+    ],
 
-            "coverage": {{
-                "covered_aspects": [
-                    "Aspect directly supported by the evidence."
-                ],
-
-                "missing_aspects": [
-                    "Important aspect not sufficiently supported."
-                ]
-            }},
-
-            "agreements": [
+    "disagreements": [
+        {{
+            "topic": "Topic where sources disagree",
+            "positions": [
                 {{
-                    "summary":
-                        "Two or more sources explicitly support the same finding.",
-
-                    "source_ids": [
-                        "DOC-001",
-                        "DOC-002"
-                    ]
-                }}
-            ],
-
-            "disagreements": [
+                    "position": "Position A",
+                    "evidence_indices": [0]
+                }},
                 {{
-                    "summary":
-                        "Two sources explicitly make conflicting claims.",
-
-                    "source_ids": [
-                        "DOC-001",
-                        "DOC-002"
-                    ]
-                }}
-            ],
-
-            "different_perspectives": [
-                {{
-                    "summary":
-                        "Sources emphasize different aspects without contradicting each other.",
-
-                    "source_ids": [
-                        "DOC-001",
-                        "DOC-004"
-                    ]
+                    "position": "Position B",
+                    "evidence_indices": [1]
                 }}
             ]
         }}
-        """
-     # =====================================================
+    ],
+
+    "different_perspectives": [
+        {{
+            "perspective": "Distinct perspective supported by evidence",
+            "evidence_indices": [0]
+        }}
+    ]
+}}
+
+If there is only one evidence item and it supports part
+of the question:
+
+overall_position should normally be:
+
+"partially_supported"
+
+unless the evidence sufficiently answers the question.
+
+If there is no validated evidence:
+
+overall_position should be:
+
+"insufficient_evidence"
+"""
+
+        # -------------------------------------------------
+        # LLM CALL
+        # -------------------------------------------------
+
+        response = self.llm_service.generate(prompt)
+
+        parsed = self._parse_response(response)
+
+        # -------------------------------------------------
+        # Deterministic normalization
+        # -------------------------------------------------
+
+        return self._normalize(
+            parsed,
+            comparison_id,
+            research_question,
+            evidence
+        )
+
+    # =====================================================
     # PARSE
     # =====================================================
 
     def _parse_response(
         self,
-        response: str
-    ) -> dict:
+        response
+    ):
 
         if not isinstance(response, str):
-            return self._default_comparison()
+            return {}
 
         try:
-
             parsed = json.loads(response)
 
         except json.JSONDecodeError:
@@ -1174,195 +292,253 @@ class EvidenceComparator:
                 "Failed to parse LLM response."
             )
 
-            return self._default_comparison()
+            return {}
 
-        if not isinstance(parsed, dict):
-            return self._default_comparison()
+        if isinstance(parsed, dict):
+            return parsed
 
-        return parsed
+        return {}
 
     # =====================================================
-    # DEFAULT
+    # NORMALIZE
     # =====================================================
-    def _default_comparison(self):
+
+    def _normalize(
+        self,
+        parsed,
+        comparison_id,
+        research_question,
+        evidence
+    ):
+
+        # -------------------------------------------------
+        # If LLM failed but evidence exists
+        # -------------------------------------------------
+
+        if not parsed:
+
+            return self._fallback_comparison(
+                comparison_id,
+                research_question,
+                evidence
+            )
+
+        position = parsed.get(
+            "overall_position",
+            "partially_supported"
+        )
+
+        allowed_positions = {
+            "supported",
+            "partially_supported",
+            "insufficient_evidence"
+        }
+
+        if position not in allowed_positions:
+
+            position = (
+                "partially_supported"
+                if evidence
+                else "insufficient_evidence"
+            )
+
+        # -------------------------------------------------
+        # Safety rule:
+        # Evidence exists → don't blindly accept
+        # insufficient evidence.
+        # -------------------------------------------------
+
+        if evidence and position == "insufficient_evidence":
+
+            position = "partially_supported"
+
+        coverage = parsed.get(
+            "coverage",
+            {}
+        )
+
+        if not isinstance(coverage, dict):
+            coverage = {}
+
+        covered_aspects = coverage.get(
+            "covered_aspects",
+            []
+        )
+
+        missing_aspects = coverage.get(
+            "missing_aspects",
+            []
+        )
+
+        if not isinstance(
+            covered_aspects,
+            list
+        ):
+            covered_aspects = []
+
+        if not isinstance(
+            missing_aspects,
+            list
+        ):
+            missing_aspects = []
+
+        agreements = parsed.get(
+            "agreements",
+            []
+        )
+
+        if not isinstance(
+            agreements,
+            list
+        ):
+            agreements = []
+
+        disagreements = parsed.get(
+            "disagreements",
+            []
+        )
+
+        if not isinstance(
+            disagreements,
+            list
+        ):
+            disagreements = []
+
+        perspectives = parsed.get(
+            "different_perspectives",
+            []
+        )
+
+        if not isinstance(
+            perspectives,
+            list
+        ):
+            perspectives = []
+
+        # -------------------------------------------------
+        # Sources
+        # -------------------------------------------------
+
+        sources = self._build_sources(
+            evidence
+        )
 
         return {
-            "overall_position":
-                "insufficient_evidence",
 
-            "coverage": {
-                "covered_aspects": [],
-                "missing_aspects": []
+            "comparison_id":
+                comparison_id,
+
+            "research_question":
+                research_question,
+
+            "comparison": {
+
+                "overall_position":
+                    position,
+
+                "coverage": {
+
+                    "covered_aspects":
+                        covered_aspects,
+
+                    "missing_aspects":
+                        missing_aspects
+                },
+
+                "agreements":
+                    agreements,
+
+                "disagreements":
+                    disagreements,
+
+                "different_perspectives":
+                    perspectives
             },
 
-            "agreements": [],
+            "sources":
+                sources
+        }
 
-            "disagreements": [],
-
-            "different_perspectives": []
-        }   
-     # =====================================================
-    # VALIDATE COMPARISON
+    # =====================================================
+    # FALLBACK COMPARISON
     # =====================================================
 
-    def _validate_comparison(
-    self,
-    comparison: dict,
-    valid_source_ids: set
-) -> dict:
+    def _fallback_comparison(
+        self,
+        comparison_id,
+        research_question,
+        evidence
+    ):
 
-        overall_position = comparison.get(
-            "overall_position",
-            "insufficient_evidence"
-        )
+        if not evidence:
 
-        if overall_position not in self.VALID_POSITIONS:
+            position = "insufficient_evidence"
 
-            overall_position = (
-                "insufficient_evidence"
-            )
+            covered = []
 
-        coverage = self._validate_coverage(
-            comparison.get(
-                "coverage",
-                {}
-            )
-        )
+            missing = [
+                "No validated evidence was available."
+            ]
 
-        agreements = self._validate_group(
-            comparison.get(
-                "agreements",
-                []
-            ),
-            valid_source_ids
-        )
+        else:
 
-        disagreements = self._validate_group(
-            comparison.get(
-                "disagreements",
-                []
-            ),
-            valid_source_ids
-        )
+            position = "partially_supported"
 
-        different_perspectives = (
-            self._validate_group(
-                comparison.get(
-                    "different_perspectives",
-                    []
-                ),
-                valid_source_ids
-            )
-        )
+            covered = [
+                item.get(
+                    "claim",
+                    ""
+                )
+                for item in evidence
+                if item.get("claim")
+            ]
+
+            missing = [
+                "Additional aspects of the research question "
+                "are not supported by the available evidence."
+            ]
 
         return {
 
-            "overall_position":
-                overall_position,
+            "comparison_id":
+                comparison_id,
 
-            "coverage":
-                coverage,
+            "research_question":
+                research_question,
 
-            "agreements":
-                agreements,
+            "comparison": {
 
-            "disagreements":
-                disagreements,
+                "overall_position":
+                    position,
 
-            "different_perspectives":
-                different_perspectives
+                "coverage": {
+
+                    "covered_aspects":
+                        covered,
+
+                    "missing_aspects":
+                        missing
+                },
+
+                "agreements": [],
+
+                "disagreements": [],
+
+                "different_perspectives": []
+            },
+
+            "sources":
+                self._build_sources(evidence)
         }
-    # =====================================================
-    # VALIDATE GROUP
-    # =====================================================
-
-    def _validate_group(
-        self,
-        items,
-        valid_source_ids: set
-    ) -> list:
-
-        if not isinstance(items, list):
-            return []
-
-        validated = []
-
-        for item in items:
-
-            if not isinstance(item, dict):
-                continue
-
-            summary = item.get(
-                "summary",
-                ""
-            )
-
-            source_ids = item.get(
-                "source_ids",
-                []
-            )
-
-            if not isinstance(summary, str):
-                continue
-
-            summary = summary.strip()
-
-            if not summary:
-                continue
-
-            if not isinstance(source_ids, list):
-                continue
-
-            # -------------------------------------------------
-            # Remove invalid IDs
-            # -------------------------------------------------
-
-            clean_source_ids = []
-
-            for source_id in source_ids:
-
-                if not isinstance(
-                    source_id,
-                    str
-                ):
-                    continue
-
-                if source_id not in valid_source_ids:
-                    continue
-
-                if source_id in clean_source_ids:
-                    continue
-
-                clean_source_ids.append(
-                    source_id
-                )
-
-            # -------------------------------------------------
-            # Comparison requires >= 2 sources
-            # -------------------------------------------------
-
-            if len(clean_source_ids) < 2:
-                continue
-
-            validated.append({
-
-                "summary":
-                    summary,
-
-                "source_ids":
-                    clean_source_ids
-            })
-
-        return validated
 
     # =====================================================
-    # SOURCES
+    # SOURCE EXTRACTION
     # =====================================================
 
     def _build_sources(
         self,
-        evidence: list[dict]
-    ) -> list[dict]:
+        evidence
+    ):
 
         sources = []
 
@@ -1379,22 +555,19 @@ class EvidenceComparator:
                 "document_id"
             )
 
-            if not document_id:
-                continue
-
-            # -------------------------------------------------
-            # Avoid duplicate source records
-            # -------------------------------------------------
-
-            source_key = (
-                document_id,
-                source.get("chunk_id")
+            chunk_id = source.get(
+                "chunk_id"
             )
 
-            if source_key in seen:
+            key = (
+                document_id,
+                chunk_id
+            )
+
+            if key in seen:
                 continue
 
-            seen.add(source_key)
+            seen.add(key)
 
             sources.append({
 
@@ -1412,9 +585,7 @@ class EvidenceComparator:
                     ),
 
                 "chunk_id":
-                    source.get(
-                        "chunk_id"
-                    ),
+                    chunk_id,
 
                 "source_url":
                     source.get(
