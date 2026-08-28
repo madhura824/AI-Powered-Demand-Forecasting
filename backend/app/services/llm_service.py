@@ -44,9 +44,9 @@ class LLMService:
         # Thread safety
         self.lock = threading.Lock()
 
-    # ---------------------------------------------------------
+
     # Token estimation
-    # ---------------------------------------------------------
+ 
 
     def _estimate_tokens(self, text: str) -> int:
 
@@ -58,9 +58,9 @@ class LLMService:
             len(text) // self.CHARS_PER_TOKEN
         )
 
-    # ---------------------------------------------------------
+    
     # Remove expired rate-limit records
-    # ---------------------------------------------------------
+ 
 
     def _cleanup(self):
 
@@ -80,9 +80,9 @@ class LLMService:
         ):
             self.token_usage.popleft()
 
-    # ---------------------------------------------------------
+
     # Rate limiter
-    # ---------------------------------------------------------
+  
 
     def _wait_for_rate_limit(
         self,
@@ -170,9 +170,9 @@ class LLMService:
 
             time.sleep(wait_time)
 
-    # ---------------------------------------------------------
+  
     # Generate
-    # ---------------------------------------------------------
+ 
 
     def generate(self, prompt: str) -> str:
 
@@ -213,9 +213,9 @@ class LLMService:
         # str
         return response
 
-    # ---------------------------------------------------------
+  
     # Usage statistics
-    # ---------------------------------------------------------
+
 
     def get_usage_stats(self) -> dict:
 

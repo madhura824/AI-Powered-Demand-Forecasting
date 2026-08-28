@@ -16,9 +16,7 @@ class ResearchReportGenerator:
     def __init__(self):
         self.llm_service = LLMService()
 
-    # =====================================================
-    # GENERATE REPORT
-    # =====================================================
+    # report generation logic
 
     def generate(
         self,
@@ -101,9 +99,7 @@ class ResearchReportGenerator:
                 sources
         }
 
-    # =====================================================
-    # FIND COMPARISON
-    # =====================================================
+    # find comaprison
 
     def _find_comparison(
         self,
@@ -137,9 +133,7 @@ class ResearchReportGenerator:
             "sources": []
         }
 
-    # =====================================================
-    # FIND SYNTHESIS
-    # =====================================================
+    # find synthesis
 
     def _find_synthesis(
         self,
@@ -157,9 +151,7 @@ class ResearchReportGenerator:
 
         return None
 
-    # =====================================================
-    # BUILD SECTION
-    # =====================================================
+    # build section
 
     def _build_section(
         self,
@@ -169,9 +161,7 @@ class ResearchReportGenerator:
         synthesis: dict | None
     ) -> dict:
 
-        # -------------------------------------------------
-        # Determine position
-        # -------------------------------------------------
+        # determine position
 
         if synthesis:
 
@@ -216,9 +206,7 @@ class ResearchReportGenerator:
 
             evidence_gaps = []
 
-        # -------------------------------------------------
-        # Safety normalization
-        # -------------------------------------------------
+        # aefety normalization
 
         if overall_position not in self.VALID_POSITIONS:
 
@@ -226,9 +214,9 @@ class ResearchReportGenerator:
                 "insufficient_evidence"
             )
 
-        # -------------------------------------------------
+        
         # If no evidence exists, force insufficient
-        # -------------------------------------------------
+       
 
         if not evidence:
 
@@ -246,26 +234,24 @@ class ResearchReportGenerator:
 
             key_findings = []
 
-        # -------------------------------------------------
+      
         # Comparison data
-        # -------------------------------------------------
+    
 
         comparison_data = comparison.get(
             "comparison",
             {}
         )
 
-        # -------------------------------------------------
         # Sources
-        # -------------------------------------------------
+       
 
         sources = self._build_question_sources(
             evidence
         )
 
-        # -------------------------------------------------
         # Final section
-        # -------------------------------------------------
+      
 
         return {
 
@@ -312,9 +298,9 @@ class ResearchReportGenerator:
                 sources
         }
 
-    # =====================================================
+    
     # QUESTION SOURCES
-    # =====================================================
+    
 
     def _build_question_sources(
         self,
@@ -373,9 +359,9 @@ class ResearchReportGenerator:
 
         return sources
 
-    # =====================================================
+   
     # EXECUTIVE SUMMARY
-    # =====================================================
+
 
     def _generate_executive_summary(
         self,
@@ -472,9 +458,9 @@ Return ONLY the executive summary text.
 
         return response
 
-    # =====================================================
+    
     # DEFAULT EXECUTIVE SUMMARY
-    # =====================================================
+    
 
     def _default_executive_summary(
         self,
@@ -513,9 +499,9 @@ Return ONLY the executive summary text.
             f"{insufficient} had insufficient evidence."
         )
 
-    # =====================================================
+   
     # OVERALL CONCLUSION
-    # =====================================================
+ 
 
     def _generate_overall_conclusion(
         self,
@@ -605,9 +591,9 @@ Return ONLY the conclusion text.
 
         return response
 
-    # =====================================================
+    
     # DEFAULT CONCLUSION
-    # =====================================================
+    
 
     def _default_conclusion(
         self,
@@ -665,9 +651,9 @@ Return ONLY the conclusion text.
 
         return " ".join(parts)
 
-    # =====================================================
+    
     # LIMITATIONS
-    # =====================================================
+    
 
     def _build_limitations(
         self,
@@ -709,9 +695,9 @@ Return ONLY the conclusion text.
 
         return limitations
 
-    # =====================================================
+    
     # GLOBAL SOURCES
-    # =====================================================
+   
 
     def _build_sources(
         self,
@@ -770,9 +756,9 @@ Return ONLY the conclusion text.
 
         return sources
 
-    # =====================================================
+    
     # CONFIDENCE
-    # =====================================================
+    
 
     def _safe_confidence(
         self,

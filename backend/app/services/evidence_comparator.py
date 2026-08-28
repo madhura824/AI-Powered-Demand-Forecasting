@@ -9,9 +9,7 @@ class EvidenceComparator:
     def __init__(self):
         self.llm_service = LLMService()
 
-    # =====================================================
-    # PUBLIC METHOD
-    # =====================================================
+#    main comparison logic
 
     def compare(
         self,
@@ -21,9 +19,7 @@ class EvidenceComparator:
 
         comparison_id = str(uuid.uuid4())
 
-        # -------------------------------------------------
-        # No evidence
-        # -------------------------------------------------
+        # logic to handle if there are no evidences
 
         if not evidence:
 
@@ -50,9 +46,7 @@ class EvidenceComparator:
                 "sources": []
             }
 
-        # -------------------------------------------------
-        # Build evidence context
-        # -------------------------------------------------
+    #    build evidence context
 
         evidence_context = ""
 
@@ -92,9 +86,7 @@ Chunk ID: {source.get("chunk_id")}
 --------------------------------------------------
 """
 
-        # -------------------------------------------------
-        # Prompt
-        # -------------------------------------------------
+        # prompt
 
         prompt = f"""
 You are an enterprise research evidence comparator.
@@ -251,17 +243,13 @@ overall_position should be:
 "insufficient_evidence"
 """
 
-        # -------------------------------------------------
-        # LLM CALL
-        # -------------------------------------------------
+        # call to the LLM
 
         response = self.llm_service.generate(prompt)
 
         parsed = self._parse_response(response)
 
-        # -------------------------------------------------
-        # Deterministic normalization
-        # -------------------------------------------------
+        # deterministic normalization
 
         return self._normalize(
             parsed,
@@ -270,9 +258,7 @@ overall_position should be:
             evidence
         )
 
-    # =====================================================
-    # PARSE
-    # =====================================================
+    # rsponse parsing
 
     def _parse_response(
         self,
@@ -299,9 +285,7 @@ overall_position should be:
 
         return {}
 
-    # =====================================================
-    # NORMALIZE
-    # =====================================================
+    # normalization logic
 
     def _normalize(
         self,
@@ -311,9 +295,9 @@ overall_position should be:
         evidence
     ):
 
-        # -------------------------------------------------
+        
         # If LLM failed but evidence exists
-        # -------------------------------------------------
+        
 
         if not parsed:
 
@@ -342,11 +326,11 @@ overall_position should be:
                 else "insufficient_evidence"
             )
 
-        # -------------------------------------------------
+        
         # Safety rule:
         # Evidence exists → don't blindly accept
         # insufficient evidence.
-        # -------------------------------------------------
+      
 
         if evidence and position == "insufficient_evidence":
 
@@ -415,9 +399,9 @@ overall_position should be:
         ):
             perspectives = []
 
-        # -------------------------------------------------
+        
         # Sources
-        # -------------------------------------------------
+       
 
         sources = self._build_sources(
             evidence
@@ -459,9 +443,9 @@ overall_position should be:
                 sources
         }
 
-    # =====================================================
-    # FALLBACK COMPARISON
-    # =====================================================
+   
+    # Fallback comparison
+   
 
     def _fallback_comparison(
         self,
@@ -531,9 +515,9 @@ overall_position should be:
                 self._build_sources(evidence)
         }
 
-    # =====================================================
-    # SOURCE EXTRACTION
-    # =====================================================
+  
+    # Source extraction
+    
 
     def _build_sources(
         self,

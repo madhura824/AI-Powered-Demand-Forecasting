@@ -26,9 +26,9 @@ app.add_middleware(
 )
 
 
-# --------------------------------------------------
+
 # REQUEST MODELS
-# --------------------------------------------------
+
 
 class PromptRequest(BaseModel):
     prompt: str
@@ -43,9 +43,9 @@ class ResearchRequest(BaseModel):
     question: str
 
 
-# --------------------------------------------------
+
 # HEALTH
-# --------------------------------------------------
+
 
 @app.get("/health")
 def health_check():
@@ -56,9 +56,9 @@ def health_check():
     }
 
 
-# --------------------------------------------------
+
 # TEST LLM
-# --------------------------------------------------
+
 
 @app.post("/test/llm")
 def test_llm(request: PromptRequest):
@@ -74,9 +74,9 @@ def test_llm(request: PromptRequest):
     }
 
 
-# --------------------------------------------------
+
 # RESEARCH PLAN
-# --------------------------------------------------
+
 
 @app.post("/research/plan")
 def create_research_plan(
@@ -92,9 +92,8 @@ def create_research_plan(
     return plan
 
 
-# --------------------------------------------------
 # EXTRACT EVIDENCE
-# --------------------------------------------------
+
 
 @app.post("/research/extract-evidence")
 def extract_evidence(
@@ -155,9 +154,9 @@ def conduct_research(
     request: ResearchRequest
 ):
 
-    # =================================================
+
     # 1. PLAN
-    # =================================================
+
 
     planner = ResearchPlanner()
 
@@ -173,9 +172,9 @@ def conduct_research(
         "research_questions"
     ]
 
-    # =================================================
+
     # 2. RETRIEVE
-    # =================================================
+
 
     retriever = ResearchRetriever()
 
@@ -190,9 +189,9 @@ def conduct_research(
         )
     )
 
-    # =================================================
+   
     # 3. PROCESS EVIDENCE
-    # =================================================
+    
 
     processor = EvidenceProcessor()
 
@@ -225,9 +224,9 @@ def conduct_research(
                 result
             )
 
-    # =================================================
+    
     # 4. COMPARE
-    # =================================================
+    
 
     comparator = EvidenceComparator()
 
@@ -259,9 +258,9 @@ def conduct_research(
             comparison
         )
 
-    # =================================================
+    
     # 5. SYNTHESIZE
-    # =================================================
+    
 
     synthesizer = ResearchSynthesizer()
 
@@ -314,9 +313,9 @@ def conduct_research(
             synthesis
         )
 
-    # =================================================
+    
     # 6. REPORT
-    # =================================================
+    
 
     report_generator = ResearchReportGenerator()
 
@@ -334,9 +333,9 @@ def conduct_research(
 
     )
 
-    # =================================================
+    
     # 7. RESPONSE
-    # =================================================
+    
 
     return {
 

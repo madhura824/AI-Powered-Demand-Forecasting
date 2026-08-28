@@ -10,9 +10,9 @@ class EvidenceProcessor:
     def __init__(self):
         self.llm_service = LLMService()
 
-    # =====================================================
-    # MAIN PROCESS
-    # =====================================================
+  
+    # main processing logic
+    
 
     def process(
         self,
@@ -38,9 +38,9 @@ class EvidenceProcessor:
         if not documents:
             return []
 
-        # -------------------------------------------------
+       
         # Build source objects
-        # -------------------------------------------------
+        
 
         sources = []
 
@@ -65,9 +65,9 @@ class EvidenceProcessor:
                 "retrieval_distance": distance
             })
 
-        # -------------------------------------------------
+      
         # Build source context
-        # -------------------------------------------------
+        
 
         source_context_parts = []
 
@@ -99,9 +99,9 @@ RETRIEVAL DISTANCE:
             source_context_parts
         )
 
-        # -------------------------------------------------
+        
         # LLM prompt
-        # -------------------------------------------------
+       
 
         prompt = f"""
 You are an enterprise research evidence extraction system.
@@ -229,25 +229,25 @@ If no valid evidence exists, return:
 []
 """
 
-        # -------------------------------------------------
+       
         # ONE LLM CALL
-        # -------------------------------------------------
+        
 
         response = self.llm_service.generate(
             prompt
         )
 
-        # -------------------------------------------------
+       
         # PARSE RESPONSE
-        # -------------------------------------------------
+        
 
         parsed = self._parse_response(
             response
         )
 
-        # -------------------------------------------------
+       
         # DETERMINISTIC VALIDATION
-        # -------------------------------------------------
+     
 
         return self._normalize(
             parsed,
@@ -255,9 +255,9 @@ If no valid evidence exists, return:
             sources
         )
 
-    # =====================================================
+    
     # PARSE LLM RESPONSE
-    # =====================================================
+  
 
     def _parse_response(
         self,
@@ -285,10 +285,10 @@ If no valid evidence exists, return:
 
             return []
 
-        # -------------------------------------------------
+   
         # First attempt:
         # Direct JSON parsing
-        # -------------------------------------------------
+        
 
         try:
 
@@ -303,9 +303,9 @@ If no valid evidence exists, return:
         except json.JSONDecodeError:
             pass
 
-        # -------------------------------------------------
+       
         # Remove Markdown fences
-        # -------------------------------------------------
+    
 
         cleaned = re.sub(
             r"```(?:json)?",
@@ -319,9 +319,9 @@ If no valid evidence exists, return:
             ""
         ).strip()
 
-        # -------------------------------------------------
+     
         # Second attempt
-        # -------------------------------------------------
+      
 
         try:
 
@@ -336,7 +336,7 @@ If no valid evidence exists, return:
         except json.JSONDecodeError:
             pass
 
-        # -------------------------------------------------
+        
         # Third attempt:
         # Extract JSON array from surrounding text
         #
@@ -347,7 +347,7 @@ If no valid evidence exists, return:
         # [
         #   {...}
         # ]
-        # -------------------------------------------------
+     
 
         parsed = self._extract_json_array(
             response
@@ -359,9 +359,9 @@ If no valid evidence exists, return:
                 parsed
             )
 
-        # -------------------------------------------------
+      
         # Parsing failed
-        # -------------------------------------------------
+      
 
         print(
             "EvidenceProcessor: "
@@ -378,9 +378,9 @@ If no valid evidence exists, return:
 
         return []
 
-    # =====================================================
+    
     # EXTRACT JSON ARRAY
-    # =====================================================
+
 
     def _extract_json_array(
         self,
@@ -434,9 +434,9 @@ If no valid evidence exists, return:
 
         return None
 
-    # =====================================================
+    
     # CONVERT PARSED RESULT TO LIST
-    # =====================================================
+   
 
     def _convert_to_list(
         self,
@@ -466,9 +466,9 @@ If no valid evidence exists, return:
 
         return []
 
-    # =====================================================
+  
     # TEXT NORMALIZATION
-    # =====================================================
+  
 
     def _normalize_text(
         self,
@@ -481,18 +481,18 @@ If no valid evidence exists, return:
         ):
             return ""
 
-        # -------------------------------------------------
+ 
         # Unicode normalization
-        # -------------------------------------------------
+  
 
         text = unicodedata.normalize(
             "NFKC",
             text
         )
 
-        # -------------------------------------------------
+      
         # Replace special spaces
-        # -------------------------------------------------
+        
 
         text = text.replace(
             "\u00a0",
@@ -509,9 +509,9 @@ If no valid evidence exists, return:
             " "
         )
 
-        # -------------------------------------------------
+       
         # Smart quotes
-        # -------------------------------------------------
+    
 
         text = text.replace(
             "\u2018",
@@ -533,9 +533,9 @@ If no valid evidence exists, return:
             '"'
         )
 
-        # -------------------------------------------------
+       
         # Dashes
-        # -------------------------------------------------
+      
 
         text = text.replace(
             "\u2013",
@@ -547,9 +547,9 @@ If no valid evidence exists, return:
             "-"
         )
 
-        # -------------------------------------------------
+       
         # PDF ligatures
-        # -------------------------------------------------
+       
 
         ligatures = {
             "\ufb00": "ff",
@@ -568,7 +568,7 @@ If no valid evidence exists, return:
                 new
             )
 
-        # -------------------------------------------------
+        #
         # PDF word hyphenation
         #
         # forecast-
@@ -577,7 +577,7 @@ If no valid evidence exists, return:
         # ->
         #
         # forecasting
-        # -------------------------------------------------
+        # 
 
         text = re.sub(
             r"(\w)-\s+(\w)",
@@ -585,9 +585,9 @@ If no valid evidence exists, return:
             text
         )
 
-        # -------------------------------------------------
+        # 
         # Normalize whitespace
-        # -------------------------------------------------
+        #
 
         text = re.sub(
             r"\s+",
@@ -597,9 +597,9 @@ If no valid evidence exists, return:
 
         return text.strip().lower()
 
-    # =====================================================
+    #
     # CITATION-ONLY DETECTION
-    # =====================================================
+    # 
 
     def _is_reference_only(
         self,
@@ -623,13 +623,13 @@ If no valid evidence exists, return:
             cleaned
         ).strip()
 
-        # -------------------------------------------------
+        
         # Pure numeric citation
         #
         # [5]
         # [5,6]
         # [5-7]
-        # -------------------------------------------------
+       
 
         pure_citation_pattern = re.compile(
             r"""
@@ -651,9 +651,8 @@ If no valid evidence exists, return:
         ):
             return True
 
-        # -------------------------------------------------
         # Bracketed citation
-        # -------------------------------------------------
+  
 
         if re.fullmatch(
             r"(?:\[\s*\d+(?:\s*[-,]\s*\d+)*\s*\]\s*)+",
@@ -661,9 +660,9 @@ If no valid evidence exists, return:
         ):
             return True
 
-        # -------------------------------------------------
+    
         # Reference phrases
-        # -------------------------------------------------
+       
 
         reference_phrases = [
             "see reference",
@@ -686,9 +685,9 @@ If no valid evidence exists, return:
 
         return False
 
-    # =====================================================
+
     # EVIDENCE MUST EXIST IN SOURCE
-    # =====================================================
+  
 
     def _evidence_exists_in_source(
         self,
@@ -719,9 +718,9 @@ If no valid evidence exists, return:
             in normalized_source
         )
 
-    # =====================================================
+    
     # DEBUG EVIDENCE MISMATCH
-    # =====================================================
+   
 
     def _debug_evidence_mismatch(
         self,
@@ -845,9 +844,9 @@ If no valid evidence exists, return:
             "of the evidence in the source."
         )
 
-    # =====================================================
-    # TOKENIZATION
-    # =====================================================
+    
+    # Tokenization
+    #
 
     def _tokens(
         self,
@@ -867,9 +866,7 @@ If no valid evidence exists, return:
             )
         )
 
-    # =====================================================
-    # CLAIM TOKEN NORMALIZATION
-    # =====================================================
+    # claim token normalization
 
     def _claim_tokens(
         self,
@@ -880,11 +877,11 @@ If no valid evidence exists, return:
             text
         )
 
-        # -------------------------------------------------
+        # 
         # Common English stopwords
         #
         # These should not be required for alignment.
-        # -------------------------------------------------
+        #
 
         stopwords = {
             "a",
@@ -927,9 +924,8 @@ If no valid evidence exists, return:
             if token not in stopwords
         }
 
-    # =====================================================
-    # TOKEN MATCHING
-    # =====================================================
+    # token matching
+    
 
     def _token_matches(
         self,
@@ -964,9 +960,7 @@ If no valid evidence exists, return:
 
         return False
 
-    # =====================================================
-    # CLAIM / EVIDENCE ALIGNMENT
-    # =====================================================
+    # claim evidence alignment
 
     def _claim_evidence_aligned(
         self,
@@ -992,9 +986,7 @@ If no valid evidence exists, return:
         if not evidence_tokens:
             return False
 
-        # -------------------------------------------------
-        # Count grounded claim tokens
-        # -------------------------------------------------
+        # count grounded clain token
 
         matched_tokens = 0
 
@@ -1124,9 +1116,7 @@ If no valid evidence exists, return:
 
         return True
 
-    # =====================================================
-    # QUANTITATIVE VALUES
-    # =====================================================
+    # quantative values
 
     def _quantitative_values(
         self,
@@ -1166,9 +1156,7 @@ If no valid evidence exists, return:
             )
         )
 
-    # =====================================================
-    # QUANTITATIVE CLAIM VALIDATION
-    # =====================================================
+    # quantative claim validation
 
     def _quantitative_claim_supported(
         self,
@@ -1195,9 +1183,7 @@ If no valid evidence exists, return:
             evidence_values
         )
 
-    # =====================================================
-    # CLAIM QUALITY VALIDATION
-    # =====================================================
+    # claim quality validation
 
     def _claim_is_valid(
         self,
@@ -1207,9 +1193,9 @@ If no valid evidence exists, return:
         if not claim:
             return False
 
-        # -------------------------------------------------
-        # Reject claims that are obviously too short
-        # -------------------------------------------------
+     
+        # Reject claims that are too short
+       
 
         if len(
             claim.split()
@@ -1217,9 +1203,9 @@ If no valid evidence exists, return:
 
             return False
 
-        # -------------------------------------------------
+      
         # Reject claims ending in citation-only content
-        # -------------------------------------------------
+        
 
         if self._is_reference_only(
             claim
@@ -1228,9 +1214,7 @@ If no valid evidence exists, return:
 
         return True
 
-    # =====================================================
-    # NORMALIZE AND VALIDATE
-    # =====================================================
+    #normalize and validate
 
     def _normalize(
         self,
@@ -1251,9 +1235,9 @@ If no valid evidence exists, return:
             ):
                 continue
 
-            # -------------------------------------------------
+           
             # Supported flag
-            # -------------------------------------------------
+           
 
             supported = item.get(
                 "supported",
@@ -1269,9 +1253,8 @@ If no valid evidence exists, return:
 
                 continue
 
-            # -------------------------------------------------
             # Basic fields
-            # -------------------------------------------------
+            
 
             claim = str(
                 item.get(
@@ -1291,9 +1274,9 @@ If no valid evidence exists, return:
                 "source_index"
             )
 
-            # -------------------------------------------------
+        
             # Required fields
-            # -------------------------------------------------
+           
 
             if not self._claim_is_valid(
                 claim
@@ -1315,9 +1298,9 @@ If no valid evidence exists, return:
 
                 continue
 
-            # -------------------------------------------------
+         
             # Source index validation
-            # -------------------------------------------------
+           
 
             if (
                 not isinstance(
@@ -1349,10 +1332,10 @@ If no valid evidence exists, return:
                 "text"
             ]
 
-            # -------------------------------------------------
+            
             # REJECTION 1:
             # Reference-only evidence
-            # -------------------------------------------------
+            
 
             if self._is_reference_only(
                 evidence
@@ -1365,10 +1348,10 @@ If no valid evidence exists, return:
 
                 continue
 
-            # -------------------------------------------------
+          
             # REJECTION 2:
             # Evidence must exist in source
-            # -------------------------------------------------
+           
 
             if not self._evidence_exists_in_source(
                 evidence,
@@ -1388,10 +1371,10 @@ If no valid evidence exists, return:
 
                 continue
 
-            # -------------------------------------------------
+          
             # REJECTION 3:
             # Claim/evidence alignment
-            # -------------------------------------------------
+            
 
             if not self._claim_evidence_aligned(
                 claim,
@@ -1413,10 +1396,10 @@ If no valid evidence exists, return:
 
                 continue
 
-            # -------------------------------------------------
+            
             # REJECTION 4:
             # Quantitative support
-            # -------------------------------------------------
+          
 
             if not self._quantitative_claim_supported(
                 claim,
@@ -1431,9 +1414,9 @@ If no valid evidence exists, return:
 
                 continue
 
-            # -------------------------------------------------
+          
             # Confidence
-            # -------------------------------------------------
+         
 
             try:
 
@@ -1465,9 +1448,9 @@ If no valid evidence exists, return:
                 1.0
             )
 
-            # -------------------------------------------------
+           
             # Source metadata
-            # -------------------------------------------------
+           
 
             metadata = source_data[
                 "metadata"
@@ -1487,9 +1470,9 @@ If no valid evidence exists, return:
                 "chunk_id"
             )
 
-            # -------------------------------------------------
+        
             # Deduplication
-            # -------------------------------------------------
+       
 
             evidence_key = (
                 research_question
@@ -1513,9 +1496,9 @@ If no valid evidence exists, return:
                 evidence_key
             )
 
-            # -------------------------------------------------
+            
             # Final normalized object
-            # -------------------------------------------------
+          
 
             normalized.append({
 
