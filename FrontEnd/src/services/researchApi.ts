@@ -1,6 +1,7 @@
 import type { ResearchResponse } from "../definitions";
 
-const API_BASE_URL = "http://localhost:8000";
+// const API_BASE_URL = "http://localhost:8000";
+const API_BASE_URL = "https://ai-powered-demand-forecasting.onrender.com"
 
 export async function conductResearch(
   question: string
