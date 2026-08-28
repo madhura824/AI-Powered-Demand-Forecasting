@@ -1,0 +1,45 @@
+Research API Response Structure:
+
+Research Response
+│
+├── 1. research_topic
+│
+├── 2. research_questions
+│
+├── 3. validated_evidence
+│      ├── Research Question
+│      ├── Claim
+│      ├── Evidence
+│      ├── Evidence Type
+│      ├── Confidence
+│      ├── Validation
+│      └── Source
+│
+├── 4. comparisons
+│      ├── Overall Position
+│      ├── Coverage
+│      ├── Agreements
+│      ├── Disagreements
+│      ├── Different Perspectives
+│      └── Sources
+│
+├── 5. syntheses
+│      ├── Answer
+│      ├── Key Findings
+│      ├── Evidence Gaps
+│      ├── Overall Position
+│      ├── Confidence
+│      └── Source IDs
+│
+└── 6. report
+       ├── Executive Summary
+       ├── Sections
+       │    ├── Research Question
+       │    ├── Answer
+       │    ├── Key Findings
+       │    ├── Evidence Gaps
+       │    ├── Comparison
+       │    └── Sources
+       ├── Overall Conclusion
+       ├── Limitations
+       └── Sources

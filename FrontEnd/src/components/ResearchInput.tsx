@@ -38,7 +38,7 @@ export default function ResearchInput({
       <div className="research-input__header">
         <div className="research-input__eyebrow">
           <span className="research-input__dot" />
-          Retail Demand Forecasting Intelligence
+          Retail Demand Enteprise AI Research Agent
         </div>
 
         <h1 className="research-input__title">

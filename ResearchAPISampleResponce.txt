@@ -1,0 +1,363 @@
+Sample Research API Response:
+
+{
+  "research_topic": "Benefits of AI-driven forecasting in supply chain management",
+  "research_questions": [
+    "What are the primary AI technologies and approaches currently employed for demand and supply forecasting in supply chains, and how are they implemented in real-world use cases?",
+    "How does AI-enhanced forecasting improve key business outcomes such as forecast accuracy, inventory levels, lead times, and cost efficiency compared to traditional methods?",
+    "What challenges, limitations, and data requirements affect the adoption of AI forecasting in supply chains, and what evidence exists on its measurable ROI and performance gains?"
+  ],
+  "validated_evidence": [
+    {
+      "research_question": "What are the primary AI technologies and approaches currently employed for demand and supply forecasting in supply chains, and how are they implemented in real-world use cases?",
+      "claim": "Various corporations are investing heavily in AI to optimize the full operation scope of their supply chains, indicating real-world implementation of AI for demand forecasting.",
+      "evidence": "Nowadays, various corporations employing AI invest heavily in this technology to optimize their supply chain’s full operation scope",
+      "evidence_type": "research_finding",
+      "confidence": 0.93,
+      "validation": {
+        "supported": true,
+        "reason": "The passage directly states that corporations are using AI investments to improve their entire supply chain, which reflects real-world use of AI for forecasting."
+      },
+      "source": {
+        "document_id": "DOC-004",
+        "title": "Machine Learning and Deep Learning Models for Demand Forecasting in Supply Chain Management: A Critical Review",
+        "authors": [
+          "Kaoutar Douaioui",
+          "Rachid Oucheikh",
+          "Othmane Benmoussa",
+          "Charif Mabrouk"
+        ],
+        "page_number": 3,
+        "source_url": "https://www.mdpi.com/2571-5577/7/5/93",
+        "chunk_id": "DOC-004-chunk-13",
+        "year": 2024,
+        "retrieval_distance": 0.14627563953399658
+      }
+    },
+    {
+      "research_question": "What challenges, limitations, and data requirements affect the adoption of AI forecasting in supply chains, and what evidence exists on its measurable ROI and performance gains?",
+      "claim": "AI is described as revolutionary in addressing existing challenges in demand forecasting.",
+      "evidence": "others agree that AI is revolutionary in addressing existing chal- lenges.",
+      "evidence_type": "research_finding",
+      "confidence": 0.9,
+      "validation": {
+        "supported": true,
+        "reason": "The sentence directly characterizes AI as revolutionary in addressing existing challenges, matching the claim."
+      },
+      "source": {
+        "document_id": "DOC-004",
+        "title": "Machine Learning and Deep Learning Models for Demand Forecasting in Supply Chain Management: A Critical Review",
+        "authors": [
+          "Kaoutar Douaioui",
+          "Rachid Oucheikh",
+          "Othmane Benmoussa",
+          "Charif Mabrouk"
+        ],
+        "page_number": 18,
+        "source_url": "https://www.mdpi.com/2571-5577/7/5/93",
+        "chunk_id": "DOC-004-chunk-73",
+        "year": 2024,
+        "retrieval_distance": 0.1934552788734436
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "comparison_id": "5a6e4c7c-d647-4a85-9579-0119b5588253",
+      "research_question": "What are the primary AI technologies and approaches currently employed for demand and supply forecasting in supply chains, and how are they implemented in real-world use cases?",
+      "comparison": {
+        "overall_position": "partially_supported",
+        "coverage": {
+          "covered_aspects": [
+            "Corporations are investing heavily in AI to optimize their supply chain operations, indicating real‑world implementation of AI for demand forecasting."
+          ],
+          "missing_aspects": [
+            "Specific AI technologies and approaches (e.g., machine learning models, deep learning architectures, statistical methods) used for demand and supply forecasting.",
+            "Detailed descriptions of how these technologies are implemented in real‑world use cases."
+          ]
+        },
+        "agreements": [],
+        "disagreements": [],
+        "different_perspectives": [
+          {
+            "perspective": "Emphasis on corporate investment and broad AI adoption for supply‑chain optimization",
+            "evidence_indices": [
+              0
+            ]
+          }
+        ]
+      },
+      "sources": [
+        {
+          "document_id": "DOC-004",
+          "title": "Machine Learning and Deep Learning Models for Demand Forecasting in Supply Chain Management: A Critical Review",
+          "page_number": 3,
+          "chunk_id": "DOC-004-chunk-13",
+          "source_url": "https://www.mdpi.com/2571-5577/7/5/93"
+        }
+      ]
+    },
+    {
+      "comparison_id": "b839efb7-b841-4e1b-a7ab-f43d8bcf4c34",
+      "research_question": "How does AI-enhanced forecasting improve key business outcomes such as forecast accuracy, inventory levels, lead times, and cost efficiency compared to traditional methods?",
+      "comparison": {
+        "overall_position": "insufficient_evidence",
+        "coverage": {
+          "covered_aspects": [],
+          "missing_aspects": [
+            "No validated evidence was available."
+          ]
+        },
+        "agreements": [],
+        "disagreements": [],
+        "different_perspectives": []
+      },
+      "sources": []
+    },
+    {
+      "comparison_id": "97ccdeb3-fc4e-4dea-a3c5-5e23016c9a6a",
+      "research_question": "What challenges, limitations, and data requirements affect the adoption of AI forecasting in supply chains, and what evidence exists on its measurable ROI and performance gains?",
+      "comparison": {
+        "overall_position": "partially_supported",
+        "coverage": {
+          "covered_aspects": [
+            "AI is described as revolutionary in addressing existing challenges in demand forecasting"
+          ],
+          "missing_aspects": [
+            "Specific challenges limiting adoption of AI forecasting in supply chains",
+            "Limitations of AI forecasting methods",
+            "Data requirements needed for AI forecasting implementation",
+            "Evidence of measurable ROI from AI forecasting",
+            "Performance gains attributable to AI forecasting"
+          ]
+        },
+        "agreements": [],
+        "disagreements": [],
+        "different_perspectives": [
+          {
+            "perspective": "AI is revolutionary in addressing existing challenges in demand forecasting",
+            "evidence_indices": [
+              0
+            ]
+          }
+        ]
+      },
+      "sources": [
+        {
+          "document_id": "DOC-004",
+          "title": "Machine Learning and Deep Learning Models for Demand Forecasting in Supply Chain Management: A Critical Review",
+          "page_number": 18,
+          "chunk_id": "DOC-004-chunk-73",
+          "source_url": "https://www.mdpi.com/2571-5577/7/5/93"
+        }
+      ]
+    }
+  ],
+  "syntheses": [
+    {
+      "synthesis_id": "15534622-4107-4ec9-9d8d-19a1fde3b578",
+      "research_topic": "Benefits of AI-driven forecasting in supply chain management",
+      "research_question": "What are the primary AI technologies and approaches currently employed for demand and supply forecasting in supply chains, and how are they implemented in real-world use cases?",
+      "answer": "Corporations are investing heavily in AI to optimize the full scope of their supply‑chain operations, indicating that AI is being applied in real‑world demand forecasting contexts.",
+      "key_findings": [
+        {
+          "finding": "Various corporations are investing heavily in AI to optimize their supply chain’s full operation scope, indicating real‑world implementation of AI for demand forecasting.",
+          "source_ids": [
+            "DOC-004"
+          ],
+          "confidence": 0.93
+        }
+      ],
+      "evidence_gaps": [
+        "The specific AI technologies and approaches (e.g., machine learning models, deep learning architectures, statistical methods) used for demand and supply forecasting are not identified.",
+        "Detailed descriptions of how these AI technologies are implemented in real‑world use cases are absent."
+      ],
+      "overall_position": "partially_supported",
+      "confidence": 0.93,
+      "source_ids": [
+        "DOC-004"
+      ]
+    },
+    {
+      "synthesis_id": "9d035bd9-9f33-4123-bd16-ca8f7e283228",
+      "research_topic": "Benefits of AI-driven forecasting in supply chain management",
+      "research_question": "How does AI-enhanced forecasting improve key business outcomes such as forecast accuracy, inventory levels, lead times, and cost efficiency compared to traditional methods?",
+      "answer": "Insufficient evidence is available to answer this research question.",
+      "key_findings": [],
+      "evidence_gaps": [
+        "No validated evidence was available for this research question."
+      ],
+      "overall_position": "insufficient_evidence",
+      "confidence": 0,
+      "source_ids": []
+    },
+    {
+      "synthesis_id": "ef4c301f-8379-43c2-99ef-d6ed29424eb4",
+      "research_topic": "Benefits of AI-driven forecasting in supply chain management",
+      "research_question": "What challenges, limitations, and data requirements affect the adoption of AI forecasting in supply chains, and what evidence exists on its measurable ROI and performance gains?",
+      "answer": "The validated evidence notes that AI is described as revolutionary in addressing existing challenges in demand forecasting, but it does not provide details on specific challenges limiting adoption, limitations of AI methods, data requirements, measurable ROI, or performance gains.",
+      "key_findings": [
+        {
+          "finding": "AI is described as revolutionary in addressing existing challenges in demand forecasting.",
+          "source_ids": [
+            "DOC-004"
+          ],
+          "confidence": 0.9
+        }
+      ],
+      "evidence_gaps": [
+        "Specific challenges limiting adoption of AI forecasting in supply chains",
+        "Limitations of AI forecasting methods",
+        "Data requirements needed for AI forecasting implementation",
+        "Evidence of measurable ROI from AI forecasting",
+        "Performance gains attributable to AI forecasting"
+      ],
+      "overall_position": "partially_supported",
+      "confidence": 0.9,
+      "source_ids": [
+        "DOC-004"
+      ]
+    }
+  ],
+  "report": {
+    "report_id": "9f0b412b-6828-477f-84c8-3d59db1d24f8",
+    "research_topic": "Benefits of AI-driven forecasting in supply chain management",
+    "executive_summary": "**Executive Summary – Benefits of AI‑Driven Forecasting in Supply Chain Management**\n\n**1. Current AI Technologies and Real‑World Use (Research Question 1)**  \n- *Supported evidence*: Multiple corporations are investing heavily in AI to optimise the full scope of their supply‑chain operations, indicating that AI is being applied in real‑world demand‑forecasting contexts (source DOC‑004; confidence 0.93).  \n- *Evidence gaps*: The specific AI technologies and approaches (e.g., particular machine‑learning models, deep‑learning architectures, or statistical methods) used for demand and supply forecasting are not identified, and detailed descriptions of how these technologies are implemented in practice are absent.\n\n**2. Impact on Business Outcomes (Research Question 2)**  \n- *Supported evidence*: **Insufficient evidence** exists to assess how AI‑enhanced forecasting improves forecast accuracy, inventory levels, lead times, or cost efficiency relative to traditional methods. No validated findings were available.\n\n**3. Adoption Challenges, Data Requirements, and ROI (Research Question 3)**  \n- *Supported evidence*: AI is described as “revolutionary” in addressing existing challenges in demand forecasting (source DOC‑004; confidence 0.9).  \n- *Evidence gaps*: The research does not provide:  \n  - Specific challenges that limit AI adoption in supply chains.  \n  - Limitations of the AI forecasting methods themselves.  \n  - Data requirements needed for successful AI implementation.  \n  - Measurable ROI or quantified performance gains attributable to AI forecasting.\n\n**Overall Assessment**  \nThe available evidence confirms that corporations are actively investing in AI for supply‑chain forecasting, and AI is perceived as a transformative approach. However, critical details on the technologies employed, concrete performance benefits, implementation challenges, data needs, and ROI remain unaddressed. Further empirical research is required to substantiate the claimed advantages of AI‑driven forecasting in supply‑chain management.",
+    "sections": [
+      {
+        "research_question": "What are the primary AI technologies and approaches currently employed for demand and supply forecasting in supply chains, and how are they implemented in real-world use cases?",
+        "answer": "Corporations are investing heavily in AI to optimize the full scope of their supply‑chain operations, indicating that AI is being applied in real‑world demand forecasting contexts.",
+        "overall_position": "partially_supported",
+        "confidence": 0.93,
+        "key_findings": [
+          {
+            "finding": "Various corporations are investing heavily in AI to optimize their supply chain’s full operation scope, indicating real‑world implementation of AI for demand forecasting.",
+            "source_ids": [
+              "DOC-004"
+            ],
+            "confidence": 0.93
+          }
+        ],
+        "evidence_gaps": [
+          "The specific AI technologies and approaches (e.g., machine learning models, deep learning architectures, statistical methods) used for demand and supply forecasting are not identified.",
+          "Detailed descriptions of how these AI technologies are implemented in real‑world use cases are absent."
+        ],
+        "comparison": {
+          "agreements": [],
+          "disagreements": [],
+          "different_perspectives": [
+            {
+              "perspective": "Emphasis on corporate investment and broad AI adoption for supply‑chain optimization",
+              "evidence_indices": [
+                0
+              ]
+            }
+          ]
+        },
+        "sources": [
+          {
+            "document_id": "DOC-004",
+            "title": "Machine Learning and Deep Learning Models for Demand Forecasting in Supply Chain Management: A Critical Review",
+            "authors": [
+              "Kaoutar Douaioui",
+              "Rachid Oucheikh",
+              "Othmane Benmoussa",
+              "Charif Mabrouk"
+            ],
+            "year": 2024,
+            "source_url": "https://www.mdpi.com/2571-5577/7/5/93"
+          }
+        ]
+      },
+      {
+        "research_question": "How does AI-enhanced forecasting improve key business outcomes such as forecast accuracy, inventory levels, lead times, and cost efficiency compared to traditional methods?",
+        "answer": "Insufficient evidence is available to answer this research question.",
+        "overall_position": "insufficient_evidence",
+        "confidence": 0,
+        "key_findings": [],
+        "evidence_gaps": [
+          "No validated evidence was available for this research question."
+        ],
+        "comparison": {
+          "agreements": [],
+          "disagreements": [],
+          "different_perspectives": []
+        },
+        "sources": []
+      },
+      {
+        "research_question": "What challenges, limitations, and data requirements affect the adoption of AI forecasting in supply chains, and what evidence exists on its measurable ROI and performance gains?",
+        "answer": "The validated evidence notes that AI is described as revolutionary in addressing existing challenges in demand forecasting, but it does not provide details on specific challenges limiting adoption, limitations of AI methods, data requirements, measurable ROI, or performance gains.",
+        "overall_position": "partially_supported",
+        "confidence": 0.9,
+        "key_findings": [
+          {
+            "finding": "AI is described as revolutionary in addressing existing challenges in demand forecasting.",
+            "source_ids": [
+              "DOC-004"
+            ],
+            "confidence": 0.9
+          }
+        ],
+        "evidence_gaps": [
+          "Specific challenges limiting adoption of AI forecasting in supply chains",
+          "Limitations of AI forecasting methods",
+          "Data requirements needed for AI forecasting implementation",
+          "Evidence of measurable ROI from AI forecasting",
+          "Performance gains attributable to AI forecasting"
+        ],
+        "comparison": {
+          "agreements": [],
+          "disagreements": [],
+          "different_perspectives": [
+            {
+              "perspective": "AI is revolutionary in addressing existing challenges in demand forecasting",
+              "evidence_indices": [
+                0
+              ]
+            }
+          ]
+        },
+        "sources": [
+          {
+            "document_id": "DOC-004",
+            "title": "Machine Learning and Deep Learning Models for Demand Forecasting in Supply Chain Management: A Critical Review",
+            "authors": [
+              "Kaoutar Douaioui",
+              "Rachid Oucheikh",
+              "Othmane Benmoussa",
+              "Charif Mabrouk"
+            ],
+            "year": 2024,
+            "source_url": "https://www.mdpi.com/2571-5577/7/5/93"
+          }
+        ]
+      }
+    ],
+    "overall_conclusion": "**Overall Conclusion**\n\nThe available evidence provides only a limited view of the benefits of AI‑driven forecasting in supply‑chain management.\n\n1. **Current AI Technologies and Real‑World Use** – The research indicates that corporations are investing heavily in AI to optimize the full scope of their supply‑chain operations, suggesting that AI is being applied in real‑world demand‑forecasting contexts (partially supported). However, the specific AI technologies, modeling approaches, and detailed implementation practices are not identified, leaving a clear gap in understanding exactly *how* AI is being used.\n\n2. **Impact on Business Outcomes** – No validated evidence was found that quantifies the effect of AI‑enhanced forecasting on forecast accuracy, inventory levels, lead times, or cost efficiency compared with traditional methods. Consequently, this research question remains unsupported by the current data (insufficient evidence).\n\n3. **Challenges, Limitations, Data Requirements, and ROI** – The evidence describes AI as “revolutionary” in addressing existing challenges in demand forecasting (partially supported). Yet, it does not specify the concrete challenges that hinder adoption, the limitations of AI methods, the data prerequisites for successful implementation, or any measurable ROI or performance gains attributable to AI forecasting. These omissions constitute major evidence gaps.\n\n**Evidence Gaps Across All Questions**\n\n- Identification of specific AI models, algorithms, or architectures used for demand and supply forecasting.  \n- Detailed case‑study descriptions of AI implementation in operational settings.  \n- Empirical comparisons of AI‑driven versus traditional forecasting performance on key business metrics.  \n- Documentation of adoption barriers, data quality or volume requirements, and methodological limitations.  \n- Quantified ROI analyses or documented performance improvements resulting from AI adoption.\n\n**Bottom Line**\n\nWhile there is clear indication that firms are investing in AI for supply‑chain forecasting, the current body of evidence does not provide sufficient detail to draw definitive conclusions about the specific technologies employed, the measurable business benefits, or the practical challenges and ROI associated with AI‑driven forecasting. Further empirical research is needed to fill these gaps before robust conclusions can be made.",
+    "limitations": [
+      "The specific AI technologies and approaches (e.g., machine learning models, deep learning architectures, statistical methods) used for demand and supply forecasting are not identified.",
+      "Detailed descriptions of how these AI technologies are implemented in real‑world use cases are absent.",
+      "No validated evidence was available for this research question.",
+      "Specific challenges limiting adoption of AI forecasting in supply chains",
+      "Limitations of AI forecasting methods",
+      "Data requirements needed for AI forecasting implementation",
+      "Evidence of measurable ROI from AI forecasting",
+      "Performance gains attributable to AI forecasting"
+    ],
+    "sources": [
+      {
+        "document_id": "DOC-004",
+        "title": "Machine Learning and Deep Learning Models for Demand Forecasting in Supply Chain Management: A Critical Review",
+        "authors": [
+          "Kaoutar Douaioui",
+          "Rachid Oucheikh",
+          "Othmane Benmoussa",
+          "Charif Mabrouk"
+        ],
+        "year": 2024,
+        "source_url": "https://www.mdpi.com/2571-5577/7/5/93"
+      }
+    ]
+  }
+}
