@@ -48,15 +48,15 @@ export default function ResearchSummary({
   const coverage =
     evidenceCoverage !== undefined
       ? Math.min(
-          Math.max(evidenceCoverage, 0),
-          100
-        )
+        Math.max(evidenceCoverage, 0),
+        100
+      )
       : undefined;
 
   return (
     <section className="research-summary">
 
-      {/* HEADER */}
+      {/* header */}
 
       <div className="research-summary__header">
 
@@ -85,7 +85,7 @@ export default function ResearchSummary({
       </div>
 
 
-      {/* EXECUTIVE SUMMARY */}
+      {/* executive summary */}
 
       <div className="research-summary__body">
 
@@ -96,7 +96,7 @@ export default function ResearchSummary({
       </div>
 
 
-      {/* STATS */}
+      {/* research summary stats */}
 
       <div className="research-summary__stats">
 
@@ -141,7 +141,7 @@ export default function ResearchSummary({
       </div>
 
 
-      {/* EVIDENCE COVERAGE */}
+      {/* evidence coverage */}
 
       {coverage !== undefined && (
 

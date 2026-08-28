@@ -66,7 +66,7 @@ export default function ResearchProgress({
   return (
     <section className="research-progress">
 
-      {/* HEADER */}
+      {/* header */}
 
       <div className="research-progress__header">
 
@@ -90,37 +90,18 @@ export default function ResearchProgress({
 
       </div>
 
-      {/* STAGES */}
+      {/* research stages */}
 
       <div className="research-progress__track">
 
         {stages.map((stage, index) => {
 
-          /*
-           * COMPLETED
-           *
-           * A stage is completed when:
-           *
-           * 1. Research itself is completed
-           *
-           * OR
-           *
-           * 2. Its index is BEFORE the current stage
-           */
+
 
           const isCompleted =
             isResearchComplete ||
             index < currentIndex;
 
-          /*
-           * CURRENT
-           *
-           * Only the current stage gets
-           * the current/active styling.
-           *
-           * Once research is completed,
-           * there is no current stage.
-           */
 
           const isCurrent =
             !isResearchComplete &&
@@ -142,7 +123,7 @@ export default function ResearchProgress({
                 .join(" ")}
             >
 
-              {/* INDICATOR */}
+
 
               <div className="research-progress__indicator">
 
@@ -152,7 +133,7 @@ export default function ResearchProgress({
 
               </div>
 
-              {/* CONTENT */}
+              {/* progress indicating content */}
 
               <div className="research-progress__content">
 
@@ -166,7 +147,7 @@ export default function ResearchProgress({
 
               </div>
 
-              {/* CONNECTOR */}
+              {/* Progress connector logic */}
 
               {index < stages.length - 1 && (
                 <div

@@ -59,11 +59,10 @@ export default function ResearchQuestion({
 
   return (
     <article
-      className={`research-question ${
-        isSelected
+      className={`research-question ${isSelected
           ? "research-question--selected"
           : ""
-      }`}
+        }`}
       onClick={handleClick}
     >
       <div className="research-question__header">

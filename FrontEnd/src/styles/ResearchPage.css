@@ -81,14 +81,22 @@
 .selected-question span {
   display: block;
   margin-bottom: 8px;
-  color: #64748b;
+  color: #37404e;
   font-size: 13px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
+h2 {
+   color: #37404e;
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.35;
+}
+
 
 .selected-question h2 {
+   color: #37404e;
   margin: 0;
   font-size: 24px;
   line-height: 1.35;

@@ -186,7 +186,7 @@ def conduct_research(
             # Keep retrieval smaller because the
             # evidence processor sends the retrieved
             # text to the LLM.
-            n_results=5
+            n_results=3
         )
     )
 

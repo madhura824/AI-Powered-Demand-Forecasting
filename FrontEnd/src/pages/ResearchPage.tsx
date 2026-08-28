@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-
+import FinalReport from "../components/FinalReport";
 import ResearchInput from "../components/ResearchInput";
 import ResearchProgress from "../components/ResearchProgress";
 import ResearchSummary from "../components/ResearchSummary";
@@ -7,7 +7,7 @@ import ResearchQuestion from "../components/ResearchQuestion";
 import EvidenceCard from "../components/EvidenceCard";
 import SourceCard from "../components/SourceCard";
 import TraceabilityPanel from "../components/TraceabilityPanel";
-
+import ComparisonCard from "../components/ComparisonCard";
 import { conductResearch } from "../services/researchApi";
 
 import type {
@@ -21,26 +21,11 @@ import "../styles/ResearchPage.css"
 
 
 const ResearchPage = () => {
-    // =========================================================
-    // 1. USER INPUT
-    // =========================================================
 
-
-
-    // =========================================================
-    // 2. RESEARCH RESPONSE
-    // =========================================================
 
     const [research, setResearch] =
         useState<ResearchResponse | null>(null);
 
-    // =========================================================
-    // 3. UI STATE
-    // =========================================================
-
-    // =========================================================
-    // 3. UI STATE
-    // =========================================================
 
     const [isLoading, setIsLoading] = useState(false);
 
@@ -50,23 +35,14 @@ const ResearchPage = () => {
     const [error, setError] =
         useState<string | null>(null);
 
-    // =========================================================
-    // 4. SELECTED RESEARCH QUESTION
-    // =========================================================
 
     const [selectedQuestion, setSelectedQuestion] =
         useState<string | null>(null);
-
-    // =========================================================
-    // 5. SELECTED EVIDENCE
-    // =========================================================
-
+    //get evidence for seleced question
     const [selectedEvidence, setSelectedEvidence] =
         useState<ValidatedEvidence | null>(null);
 
-    // =========================================================
-    // 6. GET EVIDENCE FOR SELECTED QUESTION
-    // =========================================================
+
 
     const questionEvidence = useMemo(() => {
         if (!research || !selectedQuestion) {
@@ -79,10 +55,7 @@ const ResearchPage = () => {
         );
     }, [research, selectedQuestion]);
 
-    // =========================================================
-    // 7. GET SYNTHESIS FOR SELECTED QUESTION
-    // =========================================================
-
+    //get synthesis for seleced question
     const selectedSynthesis = useMemo(() => {
         if (!research || !selectedQuestion) {
             return null;
@@ -97,29 +70,21 @@ const ResearchPage = () => {
         );
     }, [research, selectedQuestion]);
 
-    // =========================================================
-    // 8. GET COMPARISON FOR SELECTED QUESTION
-    // =========================================================
+    // get comparison for selected question
+    const selectedComparison = useMemo(() => {
+        if (!research || !selectedQuestion) {
+            return null;
+        }
 
-    //   const selectedComparison = useMemo(() => {
-    //     if (!research || !selectedQuestion) {
-    //       return null;
-    //     }
+        return (
+            research.comparisons.find(
+                (item) =>
+                    item.research_question === selectedQuestion
+            ) ?? null
+        );
+    }, [research, selectedQuestion]);
 
-    //     return (
-    //       research.comparisons.find(
-    //         (item) =>
-    //           item.research_question ===
-    //           selectedQuestion
-    //       ) ?? null
-    //     );
-    //   }, [research, selectedQuestion]);
-
-
-
-    // =========================================================
-    // 9. START RESEARCH
-    // =========================================================
+    // start research
 
     const simulateProgress = () => {
         setCurrentStage("planning");
@@ -169,18 +134,18 @@ const ResearchPage = () => {
             simulateProgress();
 
         try {
-            // This waits until the BACKEND actually responds
+
             const result = await conductResearch(
                 trimmedQuestion
             );
 
-            // Stop simulated stages
+
             cleanupProgress();
 
-            // ONLY NOW mark as completed
+
             setCurrentStage("completed");
 
-            // Store result
+
             setResearch(result);
 
             if (result.research_questions?.length) {
@@ -207,9 +172,7 @@ const ResearchPage = () => {
             setIsLoading(false);
         }
     };
-    // =========================================================
-    // 10. HANDLE QUESTION SELECTION
-    // =========================================================
+    //handle question selection
 
     const handleQuestionSelect = (
         researchQuestion: string
@@ -220,9 +183,7 @@ const ResearchPage = () => {
         setSelectedEvidence(null);
     };
 
-    // =========================================================
-    // 11. HANDLE EVIDENCE SELECTION
-    // =========================================================
+    //handle evidence selection
 
     const handleEvidenceSelect = (
         evidence: ValidatedEvidence
@@ -230,38 +191,26 @@ const ResearchPage = () => {
         setSelectedEvidence(evidence);
     };
 
-    // =========================================================
-    // 12. AUTO SELECT FIRST EVIDENCE
-    // =========================================================
-
-    // Instead of a useEffect, synchronize the selection
-    // whenever the selected question changes.
-
+    //autoselect first evidence
     const activeEvidence =
         selectedEvidence &&
             questionEvidence.includes(selectedEvidence)
             ? selectedEvidence
             : questionEvidence[0] ?? null;
 
-    // =========================================================
-    // 13. RENDER
-    // =========================================================
+
 
     return (
         <main className="research-page">
 
-            {/* =================================================
-          RESEARCH INPUT
-      ================================================= */}
+            {/* rsearch inpuut*/}
 
             <ResearchInput
                 onSubmit={handleResearch}
                 loading={isLoading}
             />
 
-            {/* =================================================
-          ERROR
-      ================================================= */}
+            {/* error*/}
 
             {error && (
                 <div className="research-error">
@@ -271,22 +220,16 @@ const ResearchPage = () => {
                 </div>
             )}
 
-            {/* =================================================
-          PROGRESS
-      ================================================= */}
+            {/* progress */}
 
             {isLoading && <ResearchProgress currentStage={currentStage} />}
 
-            {/* =================================================
-          RESULTS
-      ================================================= */}
+            {/* results */}
 
             {research && !isLoading && (
                 <section className="research-results">
 
-                    {/* =============================================
-              SUMMARY
-          ============================================= */}
+                    {/*  summary */}
 
                     <ResearchSummary
                         researchTopic={research.research_topic}
@@ -302,9 +245,7 @@ const ResearchPage = () => {
                         }
                         sourceCount={research.report.sources.length}
                     />
-                    {/* =============================================
-              RESEARCH QUESTIONS
-          ============================================= */}
+                    {/* research questions */}
 
                     <section className="research-questions">
 
@@ -390,32 +331,31 @@ const ResearchPage = () => {
                         </div>
                     </section>
 
-                    {/* =============================================
-              SELECTED QUESTION DETAILS
-          ============================================= */}
+                    {/* selected question details */}
 
                     {selectedQuestion && (
                         <section className="research-details">
 
-                            {/* =========================================
-                  SELECTED QUESTION
-              ========================================= */}
+                            {/* selected question */}
 
                             <div className="selected-question">
 
                                 <span>
                                     Research Question
+
                                 </span>
+
 
                                 <h2>
                                     {selectedQuestion}
                                 </h2>
+                                <span>
+                                    (Select any research question above to get the question details)
+                                </span>
 
                             </div>
 
-                            {/* =========================================
-                  SYNTHESIS
-              ========================================= */}
+                            {/* synthesis for selected question*/}
 
                             {selectedSynthesis && (
                                 <div className="synthesis-section">
@@ -462,10 +402,12 @@ const ResearchPage = () => {
 
                                 </div>
                             )}
+                            {/* Selected comparison */}
+                            {selectedComparison && (
+                                <ComparisonCard comparison={selectedComparison} />
+                            )}
 
-                            {/* =========================================
-                  EVIDENCE
-              ========================================= */}
+                            {/* evidence section*/}
 
                             <section className="evidence-section">
 
@@ -521,9 +463,7 @@ const ResearchPage = () => {
 
                             </section>
 
-                            {/* =========================================
-                  SOURCE
-              ========================================= */}
+                            {/*source section */}
 
                             {activeEvidence && (
                                 <section className="source-section">
@@ -543,9 +483,7 @@ const ResearchPage = () => {
                                 </section>
                             )}
 
-                            {/* =========================================
-                  TRACEABILITY
-              ========================================= */}
+                            {/* active evidence taciblity */}
 
                             {activeEvidence && (
                                 <TraceabilityPanel
@@ -553,9 +491,14 @@ const ResearchPage = () => {
                                 />
                             )}
 
+
                         </section>
                     )}
+                    {/* final report*/}
 
+                    <FinalReport
+                        report={research.report}
+                    />
                 </section>
             )}
 

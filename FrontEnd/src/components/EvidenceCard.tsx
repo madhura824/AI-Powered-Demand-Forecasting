@@ -33,15 +33,14 @@ const EvidenceCard = ({
 
   return (
     <article
-      className={`evidence-card ${
-        isSelected
-          ? "evidence-card--selected"
-          : ""
-      }`}
+      className={`evidence-card ${isSelected
+        ? "evidence-card--selected"
+        : ""
+        }`}
       onClick={handleClick}
     >
 
-      {/* HEADER */}
+      {/* header */}
 
       <div className="evidence-card__header">
 
@@ -58,7 +57,7 @@ const EvidenceCard = ({
         </div>
 
 
-        {/* CONFIDENCE */}
+        {/* confidence Percent */}
 
         <div className="evidence-card__confidence">
 
@@ -75,7 +74,7 @@ const EvidenceCard = ({
       </div>
 
 
-      {/* EVIDENCE */}
+      {/* evidence */}
 
       <div className="evidence-card__section">
 
@@ -90,7 +89,41 @@ const EvidenceCard = ({
       </div>
 
 
-      {/* FOOTER */}
+      {/* validation - points */}
+
+      <div
+        className={`evidence-card__validation ${evidence.validation.supported
+          ? "evidence-card__validation--supported"
+          : "evidence-card__validation--unsupported"
+          }`}
+      >
+
+        <div className="evidence-card__validation-header">
+
+          <span className="evidence-card__validation-title">
+            Validation
+          </span>
+
+          <span className="evidence-card__status">
+
+            <span className="evidence-card__status-dot" />
+
+            {evidence.validation.supported
+              ? "Validated"
+              : "Not validated"}
+
+          </span>
+
+        </div>
+
+        <p className="evidence-card__validation-reason">
+          {evidence.validation.reason}
+        </p>
+
+      </div>
+
+
+      {/* footer */}
 
       <div className="evidence-card__footer">
 
@@ -99,23 +132,6 @@ const EvidenceCard = ({
           <span className="evidence-card__dot" />
 
           {evidence.evidence_type}
-
-        </div>
-
-
-        {/* VALIDATION STATUS */}
-
-        <div
-          className={`evidence-card__status ${
-            evidence.validation.supported
-              ? "evidence-card__status--supported"
-              : "evidence-card__status--unsupported"
-          }`}
-        >
-
-          {evidence.validation.supported
-            ? "Validated"
-            : "Not validated"}
 
         </div>
 

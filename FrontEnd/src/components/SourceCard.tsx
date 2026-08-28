@@ -27,6 +27,7 @@ const SourceCard = ({ source }: SourceCardProps) => {
       </div>
 
       <div className="source-card__metadata">
+
         <div className="source-card__meta">
           <span className="source-card__meta-label">
             Document
@@ -43,7 +44,7 @@ const SourceCard = ({ source }: SourceCardProps) => {
           </span>
 
           <span className="source-card__meta-value">
-            {source.page_number}
+            {source.page_number ?? "Not available"}
           </span>
         </div>
 
@@ -53,9 +54,10 @@ const SourceCard = ({ source }: SourceCardProps) => {
           </span>
 
           <span className="source-card__meta-value">
-            {source.chunk_id}
+            {source.chunk_id ?? "Not available"}
           </span>
         </div>
+
       </div>
 
       <div className="source-card__footer">

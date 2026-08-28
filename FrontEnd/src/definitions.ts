@@ -32,10 +32,27 @@ export interface ComparisonAgreement {
   finding: string;
   evidence_indices: number[];
 }
+export interface ComparisonDisagreement {
+  finding?: string;
+  evidence_indices?: number[];
+}
 
+export interface ComparisonPerspective {
+  perspective: string;
+  evidence_indices: number[];
+}
 export interface ComparisonCoverage {
   covered_aspects: string[];
   missing_aspects: string[];
+}
+export interface ComparisonDisagreement {
+  finding?: string;
+  evidence_indices?: number[];
+}
+
+export interface ComparisonPerspective {
+  perspective: string;
+  evidence_indices: number[];
 }
 
 export interface Comparison {
@@ -43,15 +60,15 @@ export interface Comparison {
   research_question: string;
 
   comparison: {
-    overall_position: string;
+    overall_position: ResearchStatus;
 
     coverage: ComparisonCoverage;
 
     agreements: ComparisonAgreement[];
 
-    disagreements: unknown[];
+    disagreements: ComparisonDisagreement[];
 
-    different_perspectives: unknown[];
+    different_perspectives: ComparisonPerspective[];
   };
 
   sources: Source[];
@@ -97,8 +114,8 @@ export interface ReportSection {
 
   comparison: {
     agreements: ComparisonAgreement[];
-    disagreements: unknown[];
-    different_perspectives: unknown[];
+    disagreements: ComparisonDisagreement[];
+    different_perspectives: ComparisonPerspective[];
   };
 
   sources: Source[];
@@ -113,7 +130,7 @@ export interface ResearchReport {
 
   sections: ReportSection[];
 
-  overall_conclusion: ResearchStatus ;
+  overall_conclusion: ResearchStatus;
 
   limitations: string[];
 
@@ -143,7 +160,7 @@ export type ResearchStage =
   | "completed";
 
 
-export  type ResearchStatus =
+export type ResearchStatus =
   | "supported"
   | "partially_supported"
   | "insufficient_evidence";
@@ -177,14 +194,4 @@ export interface ResearchQuestionData {
   confidence: number;
   key_findings: ResearchQuestionFinding[];
   evidence_gaps: string[];
-}
-
-export interface ResearchSummaryProps {
-  researchTopic: string;
-  executiveSummary: string;
-  overallPosition: ResearchStatus;
-  questionCount: number;
-  findingCount: number;
-  sourceCount: number;
-  evidenceCoverage?: number;
 }

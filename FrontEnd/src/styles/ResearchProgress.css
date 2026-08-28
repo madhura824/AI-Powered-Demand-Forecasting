@@ -44,7 +44,6 @@
   font-weight: 500;
 }
 
-/* Pipeline */
 
 .research-progress__track {
   display: flex;
@@ -128,8 +127,6 @@
   line-height: 1.5;
 }
 
-/* Connector */
-
 .research-progress__connector {
   position: absolute;
   top: 16px;
@@ -143,7 +140,6 @@
   background: #2563eb;
 }
 
-/* Responsive */
 
 @media (max-width: 768px) {
   .research-progress {

@@ -9,7 +9,7 @@ interface TraceabilityPanelProps {
 const TraceabilityPanel = ({
   evidence,
 }: TraceabilityPanelProps) => {
-  const [isExpanded, setIsExpanded] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(true);
 
   const source = evidence.source;
 

@@ -38,7 +38,7 @@ export default function ResearchInput({
       <div className="research-input__header">
         <div className="research-input__eyebrow">
           <span className="research-input__dot" />
-          AI-Powered Research
+          Retail Demand Forecasting Intelligence
         </div>
 
         <h1 className="research-input__title">
@@ -86,7 +86,7 @@ export default function ResearchInput({
               type="submit"
               disabled={!question.trim() || loading}
               className="research-input__button"
-              onClick={()=>handleSubmit}
+              onClick={() => handleSubmit}
             >
               {loading ? (
                 <>

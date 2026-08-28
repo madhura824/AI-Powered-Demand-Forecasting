@@ -15,7 +15,7 @@
   box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
 }
 
-/* Header */
+
 
 .evidence-card__header {
   display: flex;
@@ -44,7 +44,7 @@
   font-weight: 600;
 }
 
-/* Confidence */
+
 
 .evidence-card__confidence {
   min-width: 90px;
@@ -66,7 +66,7 @@
   font-weight: 600;
 }
 
-/* Evidence */
+
 
 .evidence-card__section {
   padding: 18px;
@@ -91,7 +91,7 @@
   line-height: 1.7;
 }
 
-/* Footer */
+
 
 .evidence-card__footer {
   display: flex;
@@ -117,26 +117,76 @@
   background: #6b7280;
 }
 
-/* Validation status */
+
+
+.evidence-card__validation {
+    margin-top: 16px;
+    padding: 15px 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+.evidence-card__validation--supported {
+    background: #f8fafc;
+}
+
+.evidence-card__validation--unsupported {
+    background: #fef2f2;
+    border-color: #fecaca;
+}
+
+.evidence-card__validation-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.evidence-card__validation-title {
+    color: #475569;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
 
 .evidence-card__status {
-  padding: 5px 10px;
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
 }
 
-.evidence-card__status--supported {
-  color: #166534;
-  background: #f0fdf4;
+.evidence-card__validation--supported
+.evidence-card__status {
+    color: #166534;
+    background: #f0fdf4;
 }
 
-.evidence-card__status--unsupported {
-  color: #991b1b;
-  background: #fef2f2;
+.evidence-card__validation--unsupported
+.evidence-card__status {
+    color: #991b1b;
+    background: #fef2f2;
 }
 
-/* Responsive */
+.evidence-card__status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.evidence-card__validation-reason {
+    margin: 10px 0 0;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+
 
 @media (max-width: 640px) {
   .evidence-card {
